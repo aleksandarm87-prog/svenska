@@ -26,4 +26,4 @@ Za novu verziju zameni `index.html`. Link i napredak ostaju isti. Kopiju svog na
 
 ## O knjigama
 
-Besplatne knjige su sa Project Gutenberg-a. Novije knjige su samo linkovi ka stranici tog naslova.
+Besplatne knjige su sa Project Gutenberg-a. Lake priče (A1–B1) su iz zbirke [Global Storybooks](https://github.com/global-asp/global-asp), licence CC BY 4.0 i CC BY-NC 4.0. Autori i prevodioci su navedeni ispod svake priče. Slike nisu preuzete, stranice su spojene i ispravljene su sitne greške. Novije knjige su samo linkovi ka stranici tog naslova.
