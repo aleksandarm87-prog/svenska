@@ -1,0 +1,67 @@
+name: Download books
+on: workflow_dispatch
+permissions:
+  contents: write
+  pages: write
+jobs:
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the books
+        run: |
+          cat > /tmp/get_books.py <<'PY'
+          import pathlib, re, sys, time, urllib.request
+
+          ROOT = pathlib.Path(".")
+          MIRROR = "https://gutenberg.pglaf.org/cache/epub/{0}/pg{0}.txt"  # Gutenberg's own mirror for programs
+
+          html = (ROOT / "index.html").read_text(encoding="utf-8")
+          block = html[html.index("const LIB = ["):]
+          ids = re.findall(r"^\[(\d+),", block[:block.index("\n];")], re.M)
+          out = ROOT / "books"
+          out.mkdir(exist_ok=True)
+          failed = []
+          for n, i in enumerate(ids, 1):
+              f = out / f"{i}.txt"
+              if f.exists():
+                  continue
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(MIRROR.format(i), headers={"User-Agent": "svenska-reader/1.0"})
+                      text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8-sig")
+                      if not re.search(r"^Language:.*Swedish", text, re.M | re.I):
+                          raise ValueError("not a Swedish book")
+                      # leave out the modern editor's notes at the end of the Strindberg volumes
+                      cut, end = text.rfind("ANMÄRKNINGAR TILL"), text.find("*** END OF")
+                      if end > cut > len(text) * 0.6:
+                          text = text[:cut] + "\n\n" + text[end:]
+                      f.write_text(text, encoding="utf-8")
+                      print(f"{n}/{len(ids)} {i} ok", flush=True)
+                      break
+                  except Exception as e:
+                      err = e
+                      time.sleep(5)
+              else:
+                  failed.append(i)
+                  print(f"{n}/{len(ids)} {i} FAILED: {err}", flush=True)
+              time.sleep(2)
+          print(f"Done. {len(ids) - len(failed)} of {len(ids)} books are in books/.")
+          if failed:
+              print("Failed:", " ".join(failed))
+          if len(failed) == len(ids):
+              sys.exit(1)
+          PY
+          python3 /tmp/get_books.py
+      - name: Save them here
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books
+          git diff --cached --quiet || git commit -m "Add books"
+          git push
+      - name: Refresh the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages is not on yet"
