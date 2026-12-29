@@ -3,11 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="202612290456">
 <meta name="theme-color" content="#E7E6DE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <title>Lär dig svenska</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<script>
+// Inside the Android app (APK) the phone's own microphone and voice are used, because a page in an app has none.
+if (window.Native) {
+  let cur = null;
+  window.SpeechRecognition = class {
+    start() { cur = this; Native.listen(this.lang || 'sv-SE'); }
+    stop() { if (cur === this) Native.stopListen(); }
+    abort() { if (cur === this) { cur = null; Native.dropListen(); } }
+  };
+  window.__sr = (what, x) => {
+    const r = cur; if (!r) return;
+    if (what === 'end') { cur = null; if (r.onend) r.onend(); }
+    else if (what === 'error') { if (r.onerror) r.onerror({ error: x }); }
+    else if (r.onresult) r.onresult({ results: [Object.assign(x.map(t => ({ transcript: t })), { isFinal: what === 'final' })] });
+  };
+  window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; this.lang = 'sv-SE'; this.rate = 1; this.pitch = 1; } };
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak(u) { Native.speak(String(u.text), u.lang, u.rate, u.pitch); }, cancel() { Native.hush(); }, getVoices() { return []; } } });
+}
+</script>
 <style>
   :root { --bg:#E7E6DE; --paper:#F3F2EB; --line:#D2D1C6; --ink:#26302C; --soft:#5B655F;
     --spruce:#24564A; --falu:#8C3F31; --lake:#2E5A78; --rape:#EBC04B; --ok:#2C7A4B; --bad:#B23A2E;
@@ -1079,7 +1099,7 @@ async function startDay(id) {
 function nextStep() { const s = S.ses; s.step++; s.z = null; s.wq = null; s.sp = null; talk = null; if (s.step >= s.steps.length) finishDay(); save(); show('session'); }
 function finishDay() {
   const s = S.ses; if (s.over) return; s.over = true; s.first = !doneToday();
-  S.day[todayKey()] = 1; prog(s.level).days[todayKey()] = 1;
+  S.day[todayKey()] = 1; prog(s.level).days[todayKey()] = 1; setTimeout(remNote, 0);
   if (!s.rule && s.steps.some(x => ['trans', 'fix', 'drill'].includes(x))) S.turn++; if (s.id && !S.ldone[s.id]) stat().t++;
   if (s.id) S.ldone[s.id] = 1; if (s.rule) S.rdone[s.rule] = 1; if (s.dlg) S.ddone[s.dlg] = 1;
 }
@@ -1993,7 +2013,7 @@ function addSpeech(a, b) {
   return (y + ' ').startsWith(x + ' ') ? b : (x + ' ').startsWith(y + ' ') ? a : a + ' ' + b;
 }
 const NOLINK = 'The microphone does not work when the app is opened as a downloaded file. Open the app from its web link (https) in Chrome.';
-const SPEECH_ERR = { 'not-allowed': location.protocol === 'https:' ? 'The microphone is blocked. Tap the icon to the left of the web address, open Permissions and allow the microphone.' : NOLINK, 'service-not-allowed':'Speech recognition is not allowed here. Open the app from a web link (https) in Chrome.', 'audio-capture':'No microphone was found.', network:'Speech recognition needs an internet connection.', 'language-not-supported':'Swedish speech recognition is not available on this device.' };
+const SPEECH_ERR = { 'not-allowed': window.Native ? 'The microphone is not allowed. Open the phone settings: Apps, Svenska, Permissions, and allow the microphone.' : location.protocol === 'https:' ? 'The microphone is blocked. Tap the icon to the left of the web address, open Permissions and allow the microphone.' : NOLINK, 'service-not-allowed':'Speech recognition is not allowed here. Open the app from a web link (https) in Chrome.', 'audio-capture':'No microphone was found.', network:'Speech recognition needs an internet connection.', 'language-not-supported':'Swedish speech recognition is not available on this device.' };
 // First tap starts, second tap finishes. If the phone stops listening at a pause, listening starts again until the second tap.
 function listen() {
   if (talk.live) return finishTalk();
@@ -2152,11 +2172,12 @@ async function dropRec(i) { const r = S.recs.splice(i, 1)[0]; save(); try { awai
 
 /* ============ PODSETNICI ============ */
 // The page cannot run while it is closed. sw.js is woken by the phone and reads this small note to decide if a reminder is needed.
-const webApp = isSecureContext && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
+const webApp = !window.Native && isSecureContext && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
 const installed = () => matchMedia('(display-mode: standalone)').matches;
 let remMsg = '', remAsk = null, swReg = null, remSync = '';
 const remOn = () => S.rem.ex || S.rem.book;
 async function remNote() {
+  if (window.Native) { const b = book(S.bookId), t = Math.max(0, ...Object.values(S.at), ...Object.values(S.ext).map(e => e.t || 0)); return Native.note(JSON.stringify({ ex: S.rem.ex, book: S.rem.book, at: S.rem.at || '19:00', done: Object.keys(S.day).sort().pop() || '', days: weekDays(), goal: S.wgoal, mon: monday(), read: t ? todayKey(new Date(t)) : '', title: b && (S.pos[b.id] || 0) < pagesN(b) ? b.title : '', goalWeek: S.bgoal && !goalLeft() ? monday() : '' })); }
   if (!webApp || !window.caches) return;
   try {
     const b = book(S.bookId), t = Math.max(0, ...Object.values(S.at), ...Object.values(S.ext).map(e => e.t || 0));
@@ -2171,8 +2192,10 @@ async function remSetup() { // asks the phone to wake sw.js now and then, or sto
     await swReg.periodicSync.register('remind', { minInterval: 12 * 36e5 }); remSync = 'ok';
   } catch (e) { remSync = 'no'; }
 }
+window.__notify = ok => { if (!ok && remOn()) { S.rem.ex = S.rem.book = false; remMsg = 'Notifications are blocked. Allow them in the phone settings: Apps, Svenska, Notifications.'; } save(); remNote(); if (view === 'remind') keepY(); };
 async function remToggle(k) {
   remMsg = '';
+  if (window.Native) { S.rem[k] = !S.rem[k]; save(); remNote(); keepY(); if (S.rem[k]) Native.askNotify(); return; }
   if (!S.rem[k]) {
     if (!webApp || !window.Notification) { remMsg = 'Reminders work only when you open the app from its web link in Chrome.'; return keepY(); }
     if (!swReg) { remMsg = 'The file sw.js is missing on GitHub, or the app has not finished loading. Upload it, then open the app again.'; return keepY(); }
@@ -2182,6 +2205,7 @@ async function remToggle(k) {
   S.rem[k] = !S.rem[k]; save(); await remNote(); await remSetup(); keepY();
 }
 async function remTest() {
+  if (window.Native) { Native.testNote(); remMsg = 'Sent. If you do not see it, check the notification settings on your phone.'; return keepY(); }
   try { await swReg.showNotification('Dags för svenska!', { body: 'This is how a reminder looks.', icon: 'icon-192.png', tag: 'test' }); remMsg = 'Sent. If you do not see it, check the notification settings on your phone.'; }
   catch (e) { remMsg = 'It could not be sent. Turn on a reminder first.'; } keepY();
 }
@@ -2197,6 +2221,8 @@ function remCal(k) {
 }
 function rRemind(a) {
   const sw = (k, t, s) => `<button class="item" role="switch" aria-checked="${!!S.rem[k]}" onclick="remToggle('${k}')"><span class="dot">${ic(k === 'ex' ? 'home' : 'books')}</span><span><b>${t}</b><span class="muted">${s}</span></span><span class="sw ${S.rem[k] ? 'on' : ''}"></span></button>`;
+  if (window.Native) { a.innerHTML = topBar() + `<h2>Reminders</h2><p class="muted">One notification a day, only if there is something left to do.</p>${remMsg ? `<div class="notice" role="status">${remMsg}</div>` : ''}${sw('ex', 'Daily exercise', "If you haven't done it, until your weekly goal is reached")}${sw('book', 'Reading a book', "If you haven't read that day")}
+    <div class="panel between"><b>Time</b><input type="time" aria-label="Time" value="${S.rem.at || '19:00'}" onchange="S.rem.at=this.value||'19:00';save();remNote();keepY()"></div>${remOn() ? '<button class="btn wide alt" onclick="remTest()">Send a test notification</button>' : ''}<p class="muted" style="margin-top:12px">It can come some minutes later when the phone saves battery.</p>`; return; }
   a.innerHTML = topBar() + `<h2>Reminders</h2><p class="muted">You choose. Both are off until you turn them on.</p>${remMsg ? `<div class="notice" role="status">${remMsg}</div>` : ''}
     ${sw('ex', 'Daily exercise', "Only if you haven't done it that day")}${sw('book', 'Reading a book', "Only if you haven't read that day")}
     ${webApp && !installed() ? `<div class="panel"><b>Install the app first</b><p style="margin:6px 0 12px">Reminders come only when the app is installed on your phone.</p>${remAsk ? '<button class="btn wide" onclick="remInstall()">Install the app</button>' : '<p class="muted" style="margin:0">In Chrome, tap the three dots, then Add to home screen, then Install. Open the app from its new icon and turn the reminders on there.</p>'}</div>` : ''}
@@ -2332,11 +2358,13 @@ let bakMsg = '';
 function rSettings(a) {
   a.innerHTML = topBar() + `<h2>Settings and backup</h2><h3>Your language</h3><p class="muted">For translations and grammar.</p>${langChips()}
     <h3>Practice days per week</h3>${seg([3,4,5,6,7].map(n => [n, n]), S.wgoal, n => `S.wgoal=${n};keepY()`)}
-    <h3>Backup</h3><p class="muted">Your progress is only on this device. Save a copy now and then, and open it here if you change phone or clear Chrome.</p>${bakMsg ? `<div class="notice" role="status">${bakMsg}</div>` : ''}
+    <h3>Backup</h3><p class="muted">Your progress is only on this device. Save a copy now and then, and open it here if you change phone or clear the app.</p>${bakMsg ? `<div class="notice" role="status">${bakMsg}</div>` : ''}
     <button class="btn wide" onclick="backup()">Save a copy</button><button class="btn wide alt" style="margin-top:10px" onclick="$('bak').click()">Open a copy</button><input type="file" id="bak" accept=".json,application/json" hidden onchange="restore(this.files[0])">
-    <button class="btn wide alt" style="margin-top:32px;border-color:var(--bad);color:var(--bad)" onclick="wipe()">Delete all progress</button>`;
+    <button class="btn wide alt" style="margin-top:32px;border-color:var(--bad);color:var(--bad)" onclick="wipe()">Delete all progress</button><p class="muted" style="text-align:center;margin-top:20px">Version ${document.querySelector('meta[name=build]').content.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1-$2-$3 $4:$5')}</p>`;
 }
+window.__saved = ok => { bakMsg = ok ? 'The copy is saved.' : 'The copy was not saved.'; if (view === 'settings') keepY(); };
 function backup() {
+  if (window.Native) return Native.save('svenska-' + todayKey() + '.json', JSON.stringify({ app: 'svenska', date: todayKey(), data: S }, noPages));
   const u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'svenska', date: todayKey(), data: S }, noPages)], { type: 'application/json' })), a = document.createElement('a');
   a.href = u; a.download = 'svenska-' + todayKey() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
   bakMsg = 'The copy is in your downloads folder.'; keepY();
