@@ -110,6 +110,51 @@
   .foot { text-align:center; font-size:13px; color:var(--soft); margin:30px 0 4px; }
   .welcome { min-height:calc(100vh - 132px); display:flex; flex-direction:column; justify-content:flex-end; }
   .welcome .flag { flex:1; min-height:220px; border-radius:30px; background:linear-gradient(90deg,transparent 30%,#EBC04B 30% 45%,transparent 45%),linear-gradient(#2E5A78 40%,#EBC04B 40% 60%,#2E5A78 60%); margin-bottom:26px; }
+  /* ---------- fresher look ---------- */
+  :root { --paper:#FAF9F4; --line:#DEDCD0; --tint:#DCE8E0; --press:rgba(38,48,44,.07); --ease:cubic-bezier(.2,.8,.2,1); }
+  html { overflow-x:clip; } body { padding-bottom:112px; -webkit-font-smoothing:antialiased; }
+  h1 { font-weight:700; } h2 { font-size:31px; letter-spacing:-.022em; } h3 { font-size:18px; margin:30px 0 10px; letter-spacing:-.005em; }
+  .panel { border-radius:24px; } .btn { min-height:56px; font-size:17px; }
+  .btn.alt { border:0; background:rgba(38,48,44,.09); } #popup .btn.alt { background:rgba(255,255,255,.13); }
+  .btn.alt[style*="--bad"] { background:rgba(178,58,46,.1); }
+  .icon { background:var(--paper); }
+  /* back, progress and place in one line that stays on top */
+  .top { position:sticky; top:0; z-index:4; margin:-20px -16px 14px; padding:14px 16px 10px; background:linear-gradient(var(--bg) 78%, rgba(231,230,222,0)); gap:14px; }
+  .top .bar { flex:1; margin:0; height:10px; border-radius:5px; } .top .bar i { border-radius:5px; } .top > .muted { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  /* rows that belong together share one surface */
+  .item { border-radius:22px; margin-bottom:12px; padding:13px 16px; min-height:74px; position:relative; }
+  .item:has(+ .item), .wrap:has(+ .wrap) .item { border-bottom-left-radius:0; border-bottom-right-radius:0; margin-bottom:0; }
+  .item + .item, .wrap + .wrap .item { border-top-left-radius:0; border-top-right-radius:0; }
+  .item + .item::before, .wrap + .wrap .item::before { content:''; position:absolute; top:0; left:78px; right:16px; height:1px; background:var(--line); }
+  .item .go { color:#A7ADA3; } .item .go svg.i { width:20px; height:20px; } .item b { font-size:17px; } .dot { width:46px; height:46px; border-radius:15px; background:var(--tint); }
+  details.g { border-radius:22px; margin-bottom:12px; position:relative; } details.g:has(+ details.g) { border-bottom-left-radius:0; border-bottom-right-radius:0; margin-bottom:0; } details.g + details.g { border-top-left-radius:0; border-top-right-radius:0; }
+  details.g + details.g::before { content:''; position:absolute; top:0; left:16px; right:16px; height:1px; background:var(--line); }
+  .in .item { background:none; }
+  .opt { border-radius:20px; min-height:62px; padding:16px 18px; } .lvl { border-radius:22px; padding:16px; } .lvl.on, .pick.on { background:var(--tint); }
+  .seg { border-radius:18px; } .seg button { border-radius:14px; } .chip { border-radius:14px; } .langs button { border-radius:16px; min-height:52px; }
+  .tok { border-radius:14px; min-height:48px; box-shadow:0 1px 0 1px var(--line); }
+  input[type=text], input[type=time], textarea { border-radius:18px; min-height:56px; background:var(--paper); border-color:var(--line); } input:focus, textarea:focus { outline:0; border-color:var(--spruce); }
+  .form, .bub.me { background:var(--tint); }
+  /* floating navigation */
+  nav { left:16px; right:16px; bottom:calc(12px + env(safe-area-inset-bottom)); max-width:440px; margin:auto; border:0; border-radius:28px; padding:7px; background:rgba(250,249,244,.88); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 8px 28px rgba(38,48,44,.17); }
+  nav button { padding:5px 0; border-radius:22px; } nav button span { padding:5px 20px; border-radius:16px; }
+  #popup { border-radius:30px 30px 0 0; box-shadow:0 -10px 40px rgba(38,48,44,.25); }
+  /* today */
+  .hero { background:var(--spruce); color:#fff; border-radius:30px; padding:24px 22px 22px; margin:6px 0 14px; }
+  .hero h1 { font-size:36px; margin:0 0 10px; } .hero .lead { font-family:var(--read); font-size:18px; line-height:1.5; opacity:.86; margin:0 0 20px; }
+  .path { list-style:none; margin:0 0 22px; padding:0; } .path li { position:relative; padding:0 0 13px 34px; font-size:17px; line-height:22px; } .path li:last-child { padding-bottom:0; }
+  .path li::before { content:''; position:absolute; left:4px; top:4px; width:14px; height:14px; border-radius:50%; box-sizing:border-box; border:2px solid rgba(255,255,255,.55); } .path li::after { content:''; position:absolute; left:10px; top:21px; bottom:-1px; width:2px; background:rgba(255,255,255,.22); } .path li:last-child::after { display:none; }
+  .path .ok { opacity:.62; } .path .ok::before { background:#fff; border-color:#fff; } .path .now { font-weight:700; } .path .now::before { border-color:var(--rape); background:var(--rape); box-shadow:0 0 0 4px rgba(235,192,75,.28); } .path small { display:block; font-size:14px; line-height:18px; opacity:.8; }
+  .hero .btn { background:var(--rape); color:var(--ink); min-height:60px; font-size:18px; } .hero.lake2 { background:var(--lake); }
+  .wk span { padding:0; height:38px; line-height:38px; border-radius:50%; flex:none; width:38px; background:var(--bg); } .wk { justify-content:space-between; margin:14px 0 8px; } .wk .on { background:var(--spruce); }
+  .stairs div { border-radius:12px 12px 6px 6px; } .stairs { height:108px; }
+  /* touch and movement */
+  .btn, .chip, .opt, .lvl, .icon, .tok, .mic, .seg button, .langs button, .pick, nav button span { transition:transform .16s var(--ease), background-color .2s, opacity .2s; }
+  .btn:active:not(:disabled), .chip:active, .opt:active, .lvl:active, .tok:active, .langs button:active, .pick:active { transform:scale(.97); } .icon:active, .mic:active, .seg button:active { transform:scale(.92); } .item:active { background:#F0EFE7; }
+  #popup { transform:translateY(105%); transition:transform .3s var(--ease), display .3s allow-discrete; } #popup[style*="block"] { transform:none; } @starting-style { #popup[style*="block"] { transform:translateY(105%); } }
+  details[open] > .in { animation:open .26s var(--ease); } @keyframes open { from { opacity:0; transform:translateY(-8px); } }
+  .ghost { position:fixed; z-index:3; pointer-events:none; margin:0; padding:0; max-width:none; overflow:hidden; }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } details[open] > .in { animation:none; } }
 </style>
 </head>
 <body>
@@ -802,7 +847,7 @@ let view = S.onboarded ? 'today' : 'pick', talk = null, lFilter = 'all', lLevel 
 
 /* ============ IKONER ============ */
 const IC = {
- pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', bell:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21.5h4', me:'M12 4a4 4 0 110 8 4 4 0 010-8zM4 20c1-4 4-6 8-6s7 2 8 6',
+ pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', next:'M9 5l7 7-7 7', bell:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21.5h4', me:'M12 4a4 4 0 110 8 4 4 0 010-8zM4 20c1-4 4-6 8-6s7 2 8 6',
  home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z', lessons:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4', books:'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14',
  quiz:'M4 5h16v11H11l-5 4v-4H4zM10 9a2 2 0 114 0c0 1.300-2 1.500-2 2.500M12 13.500v.1', grammar:'M4 19L9 5l5 14M5.700 14.500h6.600M17 9v10M17 14a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 104 0 2 2 0 10-4 0M7 17a2 2 0 104 0 2 2 0 10-4 0',
  star:'M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.700L12 16.700l-5.100 2.800L8 13.800 3.800 9.900l5.700-.7z', mic:'M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v4', out:'M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9', back:'M15 5l-7 7 7 7', check:'M5 12.500l4.500 4.500L19 7.500', x:'M6 6l12 12M18 6L6 18',
@@ -908,14 +953,14 @@ function renderNav() {
   const on = TABS.includes(view) ? view : TABS.includes(stack[1]) ? stack[1] : 'today';
   n.innerHTML = '<div>' + [['today','Today','home'], ['books','Books','books'], ['me','Me','me']].map(i => `<button class="${on === i[0] ? 'on' : ''}" onclick="tab('${i[0]}')"><span>${ic(i[2])}</span>${i[1]}${i[0] === 'books' && goalLeft() ? `<em class="badge" aria-label="${goalLeft()} pages left this week">${goalLeft()}</em>` : ''}</button>`).join('') + '</div>';
 }
-function render() {
+function paint() {
   renderNav();
   ({ pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, remind:rRemind, extra:rExtra, month:rMonth, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
 }
-const topBar = right => `<div class="between" style="margin-bottom:14px"><button class="icon" aria-label="Back" onclick="goBack()">${ic('back')}</button>${right || ''}</div>`;
+const topBar = (right, mid) => `<div class="between top"><button class="icon" aria-label="Back" onclick="goBack()">${ic('back')}</button>${mid || ''}${right || ''}</div>`;
 const barHtml = x => `<div class="bar"><i style="width:${pct(x)}%"></i></div>`;
 const seg = (list, cur, fn) => `<div class="seg">${list.map(v => `<button class="${v[0] === cur ? 'on' : ''}" onclick="${fn(v[0])}">${v[1]}</button>`).join('')}</div>`;
-const rowBtn = (icon, t, sub, act) => `<button class="item" onclick="${act}"><span class="dot">${ic(icon)}</span><span><b>${t}</b>${sub ? `<span class="muted">${sub}</span>` : ''}</span><span></span></button>`;
+const rowBtn = (icon, t, sub, act) => `<button class="item" onclick="${act}"><span class="dot">${ic(icon)}</span><span><b>${t}</b>${sub ? `<span class="muted">${sub}</span>` : ''}</span><span class="go">${ic('next')}</span></button>`;
 
 /* ============ UVOD I NIVO ============ */
 const CAN = { A1:'I know a few words, or nothing yet', A2:'I manage simple everyday things', B1:'I can talk about my life and plans', B2:'I can discuss and explain my opinion', C1:'I read demanding texts with ease', C2:'I understand almost everything' };
@@ -991,16 +1036,16 @@ function plan(text, news, back) {
 function rToday(a) {
   const v = S.level, k = course(v), done = doneToday(), s = S.ses, t = s ? lesson(s.id) : suggestLesson(), ready = k.ready && !S.passed[v], back = !s && longBreak(), gate = gateLeft(v);
   const head = `<div class="between" style="margin-bottom:14px"><h2 style="margin:0">Today</h2></div>`;
-  const prg = S.passed[v] ? '' : `<p class="muted" style="margin-bottom:0">${levelName(v)}, ${k.d} of ${k.total} days</p>${barHtml(k.d / k.total)}` + weekHtml() + (gate ? `<div class="notice" style="margin-top:12px">Practise ${dayWord(gate)} more, then repeat: ${S.big[v].need.map(p => PART[p][0].toLowerCase()).join(', ')}.</div>` : '');
+  const prg = S.passed[v] ? '' : `<div class="panel"><div class="between"><b>${levelName(v)}</b><span class="muted">${k.d} of ${k.total} days</span></div>${barHtml(k.d / k.total)}${weekHtml()}</div>` + (gate ? `<div class="notice" style="margin-top:12px">Practise ${dayWord(gate)} more, then repeat: ${S.big[v].need.map(p => PART[p][0].toLowerCase()).join(', ')}.</div>` : '');
   if (ready && !gate && !s) {
     const x = S.big[v], on = x && (x.cur || Object.keys(x.parts).length);
-    a.innerHTML = head + `<div class="act lake" style="min-height:210px">${ic('cap')}<span><b>${on ? 'Continue your ' + v + ' exam' : 'You are ready for the ' + v + ' exam'}</b><small>${partsOf(v).map(p => PART[p][0]).join(', ')}. About 40 minutes. You can take a break between the parts.</small></span></div><button class="btn wide" onclick="go('exam')">${on ? 'Continue' : 'Go to the exam'}</button>${done ? '' : `<button class="btn wide alt" style="margin-top:10px" onclick="startDay()">Do today's exercise first</button>`}<div style="margin-top:20px">${weekHtml()}</div>`; return;
+    a.innerHTML = head + `<div class="hero lake2">${ic('cap')}<h1 style="margin-top:14px">${on ? 'Continue your ' + v + ' exam' : 'You are ready for the ' + v + ' exam'}</h1><p>${partsOf(v).map(p => PART[p][0]).join(', ')}. About 40 minutes. You can take a break between the parts.</p><button class="btn wide" onclick="go('exam')">${on ? 'Continue' : 'Go to the exam'}</button></div>${done ? '' : `<button class="btn wide alt" onclick="startDay()">Do today's exercise first</button>`}<div class="panel" style="margin-top:14px">${weekHtml()}</div>`; return;
   }
-  if (done && !s) { a.innerHTML = head + monNote() + `<div class="act spruce" style="min-height:190px">${ic('check')}<span><b>Done for today</b><small>Come back tomorrow for the next one.</small></span></div>${prg}<button class="btn wide alt" style="margin-top:14px" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : 'One more'}</button>`; return; }
+  if (done && !s) { a.innerHTML = head + monNote() + `<div class="hero">${ic('check')}<h1 style="margin-top:14px">Done for today</h1><p style="margin:0">Come back tomorrow for the next one.</p></div>${prg}<button class="btn wide alt" style="margin-top:14px" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : 'One more'}</button>`; return; }
   const p = s || plan(t || LIX[v] ? undefined : null, false, back), gap = lastGap();
-  a.innerHTML = head + monNote() + (!s && gap >= 4 ? `<div class="notice">Welcome back! ${back ? 'Today is only review.' : 'You start with a short review.'} Your progress is where you left it.</div>` : '') + `<div class="act spruce" style="min-height:0">${ic(t && !p.back ? t.genre : 'both')}<span><b lang="sv">${p.news ? 'Nyheter från 8 Sidor' : p.back ? 'Review' : t ? esc(t.title) : LIX[v] ? 'A new text from Wikipedia' : 'Practice'}</b></span>
-      <ol class="steps">${p.steps.map((x, i) => `<li class="${s && i < s.step ? 'ok' : s && i === s.step ? 'now' : ''}">${STEP[x]}${x === 'rule' ? `<small lang="sv">${esc(p.rule)}</small>` : ''}</li>`).join('')}</ol></div>
-    <button class="btn wide" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : s ? 'Continue' : 'Start'}</button><div style="margin:20px 0">${prg}</div>`;
+  a.innerHTML = head + monNote() + (!s && gap >= 4 ? `<div class="notice">Welcome back! ${back ? 'Today is only review.' : 'You start with a short review.'} Your progress is where you left it.</div>` : '') + `<div class="hero"><h1 lang="sv">${p.news ? 'Nyheter från 8 Sidor' : p.back ? 'Review' : t ? esc(t.title) : LIX[v] ? 'A new text from Wikipedia' : 'Practice'}</h1>${t && !p.back && !p.news && !s ? `<p class="lead" lang="sv">${esc(t.text.split(/(?<=[.!?])\s+/)[0])}</p>` : ''}
+      <ol class="path">${p.steps.map((x, i) => `<li class="${s && i < s.step ? 'ok' : s && i === s.step ? 'now' : ''}">${STEP[x]}${x === 'rule' ? `<small lang="sv">${esc(p.rule)}</small>` : ''}</li>`).join('')}</ol>
+    <button class="btn wide" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : s ? 'Continue' : 'Start'}</button></div>${prg}`;
 }
 // 8 Sidor: real news in easy Swedish. The articles are read on its own site.
 // a text you started waits here with its place in the exercise when you open another one
@@ -1044,7 +1089,7 @@ function rSession(a) {
     const k = course(s.level);
     a.innerHTML = `<div style="padding-top:30px"><h1>${s.first ? 'Day done' : 'One more done'}</h1><p style="font-size:18px">${s.asked ? `${s.right} of ${s.asked} answers were right.` : ''}</p>${weekHtml()}${stairs()}<p class="muted">${S.passed[s.level] ? '' : k.ready ? (gateLeft(s.level) ? 'Practise ' + dayWord(gateLeft(s.level)) + ' more before you repeat the exam.' : 'The ' + s.level + ' exam is open.') : k.d + ' of ' + k.total + ' days' + ' in the ' + levelName(s.level) + '.'}</p><button class="btn wide" onclick="S.ses=null;save();tab('today')">Finish</button></div>`; return;
   }
-  const st = s.steps[s.step], t = lesson(s.id), top = topBar(`<span class="muted">${s.step + 1} of ${s.steps.length}</span>`) + barHtml(s.step / s.steps.length);
+  const st = s.steps[s.step], t = lesson(s.id), top = topBar(`<span class="muted">${s.step + 1} of ${s.steps.length}</span>`, barHtml(s.step / s.steps.length));
   if (st === 'news') return rNews(a, s, top);
   if (st === 'read') {
     a.innerHTML = top + `<h2 lang="sv">${esc(t.title)}</h2><p class="muted">Tap the words you don't know. You practise them at the end.</p><div id="text" class="text" lang="sv">${wordsHtml(t.text)}</div>${srcHtml(t)}<button class="chip" onclick="say(lesson(S.ses.id).text)">${ic('sound')}Listen</button><button class="btn wide" style="margin-top:18px" onclick="nextStep()">I have read it</button>`; hookWords();
@@ -1177,6 +1222,49 @@ function ruleHtml(t) {
   return `<h2 lang="sv">${esc(g[2])}</h2><div lang="${l}"><p class="muted">${esc(g[3])}</p><p>${esc(g[4])}</p>${g[5] ? `<div class="form"><span class="muted">${gu(2)}:</span><br>${esc(g[5])}</div>` : ''}<h3>${gu(3)}</h3>${g[6].map(e => `<div class="ex"><span lang="sv">${bold(e[0])}</span><div class="muted">${esc(e[1])}</div></div>`).join('')}${g[7] ? `<div class="tip" style="margin-bottom:18px">${esc(g[7])}</div>` : ''}</div>`;
 }
 function rRule(a) { a.innerHTML = topBar() + ruleHtml(ruleT) + `<button class="btn wide" style="margin-top:12px" onclick="goBack()">Back</button>`; }
+/* ============ POKRET ============ */
+// A new page slides in while the old one fades. On the same page only what changed moves.
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), EASE = 'cubic-bezier(.2,.8,.2,1)';
+let mLast = null;
+function mPlace() {
+  const s = S.ses, x = S.big[S.level], z = view === 'session' ? s && s.z : view === 'story' ? S.btest : view === 'extra' ? S.xtra : view === 'exam' ? x && x.z : null, t = view === 'session' ? s && s.tell : view === 'tell' ? tellX : view === 'exam' && x && x.sp ? x.sp.tell : null;
+  return { v: view, d: stack.length, p: view === 'bookread' ? S.pos[S.bookId] || 0 : view === 'month' ? monO : 0,
+    k: [view, view === 'session' && s ? [s.step, !!s.over, s.wi] : '', view === 'exam' && x ? [x.cur, Object.keys(x.parts).length, x.sp && x.sp.i] : '', z ? [z.i, !!z.over] : '', talk && ['session', 'talk', 'exam'].includes(view) ? talk.i : '', t ? t.step : '', view === 'bookread' ? [S.bookId, S.pos[S.bookId]] : '', view === 'month' ? monO : '', view === 'rule' ? ruleT : ''].join('|') };
+}
+function mGhost(app) { // a copy of what is on the screen now
+  const r = app.getBoundingClientRect(), g = document.createElement('div'), H = innerHeight; g.className = 'ghost'; g.setAttribute('aria-hidden', 'true'); let top = null;
+  const keep = [...app.children].filter(c => { const q = c.getBoundingClientRect(); return q.bottom > 0 && q.top < H && q.height; }); if (!keep.length) return null;
+  keep.forEach(c => { if (top === null) top = c.getBoundingClientRect().top - (parseFloat(getComputedStyle(c).marginTop) || 0); g.appendChild(c.cloneNode(true)); });
+  g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); g.querySelectorAll('.top').forEach(e => { e.style.position = 'static'; });
+  g.style.cssText = `left:${r.left + 16}px;width:${r.width - 32}px;top:${top}px;overflow:visible`; g.style.display = 'flow-root'; return g;
+}
+const mBtns = app => { const l = [...app.querySelectorAll('button:not(.item)')]; return l.length > 90 ? [] : l.map(b => { const c = getComputedStyle(b); return [b.textContent, b.className, c.backgroundColor, c.color]; }); };
+function render() {
+  const app = $('app'), now = mPlace(), was = mLast; mLast = now;
+  if (!was || calm.matches || document.hidden || !app.animate) return paint();
+  const moved = was.k !== now.k || was.d !== now.d, bar = app.querySelector('.top .bar i'), barW = bar && bar.style.width;
+  if (moved) {
+    const hadTop = !!app.querySelector(':scope > .top'), g = mGhost(app), tabs = TABS.includes(was.v) && TABS.includes(now.v) && was.d <= 2 && now.d <= 2, back = tabs ? TABS.indexOf(now.v) < TABS.indexOf(was.v) : now.d < was.d || (now.d === was.d && now.v === was.v && now.p < was.p), dx = (tabs ? 14 : 34) * (back ? -1 : 1);
+    paint(); app.getAnimations().forEach(a => a.cancel()); document.querySelectorAll('.ghost').forEach(e => e.remove());
+    const stay = hadTop && app.querySelector(':scope > .top') && app.children.length < 40, move = stay ? [...app.children].filter(e => !e.classList.contains('top')) : [app]; // the line with Back and progress stays still
+    if (g && stay) { const t = g.querySelector(':scope > .top'); if (t) t.style.visibility = 'hidden'; }
+    if (g) { document.body.appendChild(g); g.animate([{ opacity: 1 }, { opacity: 0, transform: `translateX(${-dx * .6}px)` }], { duration: 100, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove(); setTimeout(() => g.remove(), 400); }
+    move.forEach(e => e.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 280, delay: 70, easing: EASE, fill: 'backwards' }));
+    const d = view === 'session' && S.ses && S.ses.over && app.querySelector('.wk .td.on'); if (d) d.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1.18)', offset: .6 }, { transform: 'none' }], { duration: 520, delay: 260, easing: 'ease-out', fill: 'backwards' });
+  } else {
+    const old = mBtns(app), txt = new Set([...app.children].map(e => e.textContent)), cnt = {}, sig = e => e.tagName + e.className.split(' ')[0]; [...app.children].forEach(e => { cnt[sig(e)] = (cnt[sig(e)] || 0) + 1; });
+    const sw = [...app.querySelectorAll('.sw')].map(e => e.classList.contains('on')); paint();
+    [...app.querySelectorAll('.sw')].forEach((e, i) => { const on = e.classList.contains('on'); if (i < sw.length && sw[i] !== on) e.animate([{ left: on ? '3px' : '25px' }, { left: on ? '25px' : '3px' }], { duration: 220, easing: EASE, pseudoElement: '::after' }); });
+    const nb = [...app.querySelectorAll('button:not(.item)')];
+    if (nb.length <= 90) nb.forEach((b, i) => { const o = old[i]; if (!o || o[0] !== b.textContent || o[1] === b.className) return; const c = getComputedStyle(b);
+      b.animate([{ backgroundColor: o[2], color: o[3] }, { backgroundColor: c.backgroundColor, color: c.color }], { duration: 220, easing: 'ease-out' });
+      if (b.classList.contains('ok')) b.animate([{ transform: 'none' }, { transform: 'scale(1.025)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
+      if (b.classList.contains('bad')) b.animate([0, -6, 5, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 320 }); });
+    const n2 = {}; [...app.children].forEach(e => { n2[sig(e)] = (n2[sig(e)] || 0) + 1; });
+    [...app.children].forEach(e => { if (!txt.has(e.textContent) && n2[sig(e)] > (cnt[sig(e)] || 0)) e.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE }); });
+  }
+  const nb = app.querySelector('.top .bar i'); if (nb && barW && nb.style.width !== barW) nb.animate([{ width: barW }, { width: nb.style.width }], { duration: 520, easing: EASE });
+}
 /* ============ JEZIK SA KOJEG SE UČI ============ */
 const LANGS = [['sr','Srpski'], ['en','English'], ['es','Español'], ['nl','Nederlands'], ['el','Ελληνικά'], ['hi','हिन्दी']];
 const UI_SR = ['Gramatika', 'Dodirni pravilo da vidiš objašnjenje i primere.', 'Kako se gradi', 'Primeri', 'Traži: bisats, množina, inte…', 'Sve'];
@@ -1229,7 +1317,7 @@ function rExam(a) {
   }
   if (p === 'speak') return rSpeakPart(a, x);
   const z = x.z, q = z.qs[z.i]; if (q.d) exLines = q.d;
-  rQ(a, z, topBar(`<span class="muted">${PART[p][0]}, ${z.i + 1} of ${z.qs.length}</span>`) + barHtml(z.i / z.qs.length) + (q.t ? `<div class="panel text" lang="sv" style="font-size:18px;line-height:1.65;margin:14px 0">${esc(q.t)}</div>` : '') +
+  rQ(a, z, topBar(`<span class="muted">${PART[p][0]}, ${z.i + 1} of ${z.qs.length}</span>`, barHtml(z.i / z.qs.length)) + (q.t ? `<div class="panel text" lang="sv" style="font-size:18px;line-height:1.65;margin:14px 0">${esc(q.t)}</div>` : '') +
     (q.d ? `<button class="btn wide alt" style="margin:14px 0 4px" onclick="playLines(exLines)">${ic('sound')}Play the dialogue</button>` : ''),
     q.d ? `<details class="g"><summary><b>No sound?</b><div class="muted">Show the text instead</div></summary><div class="in" lang="sv">${q.d.map(l => `<p class="ex">${l[0]}: ${esc(l[1])}</p>`).join('')}</div></details>` : '', endPart);
 }
@@ -1241,7 +1329,7 @@ function endPart() {
 }
 function afterPart(x) { save(); if (partsOf(S.level).every(p => x.parts[p])) gradeExam(x); else show('exam'); }
 function rSpeakPart(a, x) {
-  const s = x.sp, top = topBar(`<span class="muted">Speaking, ${s.i + 1} of 3</span>`) + barHtml(s.i / 3);
+  const s = x.sp, top = topBar(`<span class="muted">Speaking, ${s.i + 1} of 3</span>`, barHtml(s.i / 3));
   if (s.i === 2) { if (!s.tell) { s.tell = newTell(); save(); } return rTell(a, s.tell, top, spNext); }
   if (!talk) talk = newTalk(s.i ? 'answer' : 'read', s.i ? s.answer : s.read);
   if (talk.i >= talk.items.length) return spNext(); rTalk(a, top);
@@ -1705,7 +1793,7 @@ function rStory(a) {
     const n = z.qs.filter(q => !q.open).length, own = z.qs.filter(q => q.open && q.txt);
     a.innerHTML = `<div style="padding-top:30px"><h1>${z.right} of ${n} right</h1><p style="font-size:18px" lang="sv">${esc(z.title)}</p>${own.length ? '<h3>Your own answers</h3>' + own.map(q => `<div class="panel"><p class="muted" lang="sv">${esc(q.open)}</p><div class="said" lang="sv">${esc(q.txt)}</div></div>`).join('') + '<p class="muted">These are not graded.</p>' : ''}<button class="btn wide" onclick="endTest()">Finish</button></div>`; return;
   }
-  const top = topBar(`<span class="muted">${z.i + 1} of ${z.qs.length}</span>`) + barHtml(z.i / z.qs.length), q = z.qs[z.i];
+  const top = topBar(`<span class="muted">${z.i + 1} of ${z.qs.length}</span>`, barHtml(z.i / z.qs.length)), q = z.qs[z.i];
   if (!q.open) return rQ(a, z, top, '', () => render());
   a.innerHTML = top + `<p class="q" lang="sv">${esc(q.open)}</p><textarea id="own" lang="sv" aria-label="Your answer" placeholder="Write in Swedish" oninput="S.btest.qs[S.btest.i].txt=this.value;save()">${esc(q.txt || '')}</textarea>
     ${SR ? `<button class="chip" id="dic" style="margin:10px 0" onclick="dictate()">${ic('mic')}<span id="dlab">Speak instead</span></button><p class="muted" id="dmsg" role="status"></p>` : ''}<button class="btn wide" style="margin-top:8px" onclick="nextOpen()">Continue</button><p class="muted" style="text-align:center;margin-top:10px">You can leave it empty.</p>`;
@@ -1757,7 +1845,7 @@ function extSave(done) {
 function extDrop() { delete S.ext[extK]; if (S.out === extK) S.out = null; save(); closePopup(); render(); }
 function extItem(k) {
   const b = extBook(k), e = S.ext[k]; if (!b) return '';
-  return `<div style="position:relative"><a class="item" style="text-decoration:none;color:inherit" href="${extUrl(b)}" target="_blank" rel="noopener" onclick="leave('${k}')"><span class="dot" style="background:#F3E2AE;color:var(--ink)">${ic('out')}</span><span><b lang="sv">${esc(b.title)}</b><span class="muted"><strong>${extAt(e)}</strong><br>On ${b.id ? 'gutenberg.org' : site(b.url)}</span></span><span style="width:44px"></span></a><button class="icon" style="position:absolute;right:10px;top:50%;margin-top:-27px" aria-label="Change your place in ${esc(b.title)}" onclick="extPage('${k}')">${ic('pen')}</button></div>`;
+  return `<div class="wrap" style="position:relative"><a class="item" style="text-decoration:none;color:inherit" href="${extUrl(b)}" target="_blank" rel="noopener" onclick="leave('${k}')"><span class="dot" style="background:#F3E2AE;color:var(--ink)">${ic('out')}</span><span><b lang="sv">${esc(b.title)}</b><span class="muted"><strong>${extAt(e)}</strong><br>On ${b.id ? 'gutenberg.org' : site(b.url)}</span></span><span style="width:44px"></span></a><button class="icon" style="position:absolute;right:10px;top:50%;margin-top:-27px" aria-label="Change your place in ${esc(b.title)}" onclick="extPage('${k}')">${ic('pen')}</button></div>`;
 }
 
 /* ---- preuzimanje ---- */
@@ -1844,7 +1932,7 @@ function rBooks(a) {
 }
 function shelfItem(x) {
   const N = pagesN(x), p = Math.min(S.pos[x.id] || 0, N), on = x.id in S.pos;
-  return `<div style="position:relative"><button class="item" onclick="openBook('${x.id}')"><span class="dot" style="background:${S.bookId === x.id ? 'var(--falu);color:#fff' : '#EBDCD6;color:var(--falu)'}">${ic('books')}</span><span><b lang="sv">${esc(x.title)}</b><span class="muted">${x.author ? esc(x.author) + '. ' : ''}${p >= N ? '<strong>Finished</strong>' : on ? '<strong>In progress, page ' + (p + 1) + ' of ' + N + '</strong>' + barHtml(p / N) : N + (N === 1 ? ' page' : ' pages')}</span></span><span style="width:${on ? 44 : 0}px"></span></button>${on ? `<button class="icon" style="position:absolute;right:10px;top:50%;margin-top:-27px" aria-label="Remove ${esc(x.title)}" onclick="delBook('${x.id}')">${ic('x')}</button>` : ''}</div>`;
+  return `<div class="wrap" style="position:relative"><button class="item" onclick="openBook('${x.id}')"><span class="dot" style="background:${S.bookId === x.id ? 'var(--falu);color:#fff' : '#EBDCD6;color:var(--falu)'}">${ic('books')}</span><span><b lang="sv">${esc(x.title)}</b><span class="muted">${x.author ? esc(x.author) + '. ' : ''}${p >= N ? '<strong>Finished</strong>' : on ? '<strong>In progress, page ' + (p + 1) + ' of ' + N + '</strong>' + barHtml(p / N) : N + (N === 1 ? ' page' : ' pages')}</span></span><span style="width:${on ? 44 : 0}px"></span></button>${on ? `<button class="icon" style="position:absolute;right:10px;top:50%;margin-top:-27px" aria-label="Remove ${esc(x.title)}" onclick="delBook('${x.id}')">${ic('x')}</button>` : ''}</div>`;
 }
 function showBook(id) { if (S.books.some(b => b.id === id)) return openBook(id); bInfo = CAT.find(b => b.id === id); bMsg = ''; go('bookinfo'); }
 function rBookInfo(a) {
@@ -2179,7 +2267,7 @@ function startPrac(kind) { S.xtra = pracZ(kind, S.level, 6); save(); go('extra')
 function rExtra(a) {
   const z = S.xtra; if (!z) return tab('me');
   if (z.i >= z.qs.length) { a.innerHTML = `<div style="padding-top:40px"><h1>${z.good} of ${z.qs.length} right</h1><button class="btn wide" onclick="S.xtra=null;save();goBack()">Continue</button></div>`; return; }
-  rPrac(a, z, topBar(`<span class="muted">${z.i + 1} of ${z.qs.length}</span>`) + barHtml(z.i / z.qs.length), () => show('extra'));
+  rPrac(a, z, topBar(`<span class="muted">${z.i + 1} of ${z.qs.length}</span>`, barHtml(z.i / z.qs.length)), () => show('extra'));
 }
 /* ============ RAZGOVOR PO ULOGAMA ============ */
 // The app says A, you say B. Dialogues you have already heard come first.
