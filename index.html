@@ -92,7 +92,7 @@
   .steps { margin:0; padding-left:22px; font-size:17px; } .steps li { padding:5px 0; } .steps small { display:block; font-size:14px; opacity:.85; margin:0; } .steps .ok { opacity:.55; text-decoration:line-through; } .steps .now { font-weight:700; }
   nav button { position:relative; } .badge { position:absolute; top:2px; left:calc(50% + 10px); min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#C62F22; color:#fff; font:700 12px/20px var(--ui); text-align:center; }
   .sheet .q { margin:0 0 4px; } .num { display:grid; grid-template-columns:58px 1fr 58px; gap:10px; margin:14px 0; } .num button { border:0; border-radius:16px; background:#3A4641; color:#fff; font-size:28px; min-height:58px; } .num input { font:700 30px var(--ui); text-align:center; width:100%; min-width:0; border:0; border-radius:16px; background:#fff; color:var(--ink); } .sheet .seg { background:#3A4641; } .sheet .seg button.on { background:var(--rape); color:var(--ink); } #popup .btn.txt { background:none; color:#fff; text-decoration:underline; min-height:44px; }
-  .notice:empty { display:none; } .gd { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:14px 0; } .gd + .gd { border-top:1px solid var(--bg); } .gd b { font-size:17px; } .gd p { margin:4px 0 0; } .gd ul { margin:8px 0 0; padding-left:20px; } .gd li { margin-bottom:5px; } .more { font-weight:600; background:var(--bg); padding:8px 14px; border-radius:12px; } details[open] .more { display:none; } .wk { display:flex; gap:6px; margin:10px 0 4px; } .wk span { flex:1; text-align:center; font-size:13px; font-weight:600; padding:7px 0; border-radius:10px; background:var(--paper); color:var(--soft); } .wk .on { background:var(--spruce); color:#fff; } .wk .td { box-shadow:inset 0 0 0 2px var(--ink); } .think { margin:0 0 14px; padding-left:20px; color:var(--soft); } .big { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:4px 0; } .shot { width:100%; max-height:260px; object-fit:cover; border-radius:18px; display:block; margin-bottom:12px; } .phr { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } audio { width:100%; margin:10px 0; }
+  .notice:empty { display:none; } #splash { position:fixed; inset:0; z-index:20; background:var(--bg); display:flex; flex-direction:column; padding:20px 20px calc(24px + env(safe-area-inset-bottom)); animation:splash .4s ease-out 1.6s forwards; } #splash .flag { flex:1; min-height:120px; border-radius:30px; background:linear-gradient(90deg,transparent 30%,#EBC04B 30% 45%,transparent 45%),linear-gradient(#2E5A78 40%,#EBC04B 40% 60%,#2E5A78 60%); margin-bottom:26px; } @keyframes splash { to { opacity:0; visibility:hidden; } } @media (prefers-reduced-motion:reduce) { #splash { animation-duration:.01s; } } .gd { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:14px 0; } .gd + .gd { border-top:1px solid var(--bg); } .gd b { font-size:17px; } .gd p { margin:4px 0 0; } .gd ul { margin:8px 0 0; padding-left:20px; } .gd li { margin-bottom:5px; } .more { font-weight:600; background:var(--bg); padding:8px 14px; border-radius:12px; } details[open] .more { display:none; } .wk { display:flex; gap:6px; margin:10px 0 4px; } .wk span { flex:1; text-align:center; font-size:13px; font-weight:600; padding:7px 0; border-radius:10px; background:var(--paper); color:var(--soft); } .wk .on { background:var(--spruce); color:#fff; } .wk .td { box-shadow:inset 0 0 0 2px var(--ink); } .think { margin:0 0 14px; padding-left:20px; color:var(--soft); } .big { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:4px 0; } .shot { width:100%; max-height:260px; object-fit:cover; border-radius:18px; display:block; margin-bottom:12px; } .phr { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } audio { width:100%; margin:10px 0; }
   .tok { border:0; border-radius:12px; background:#fff; padding:8px 14px; margin:3px; min-height:46px; font-family:var(--read); font-size:19px; color:var(--ink); box-shadow:0 0 0 1px var(--line); }
   h1, h2, .item b { overflow-wrap:anywhere; }
   .hit { color:var(--ok); } .miss { color:var(--bad); text-decoration:underline; text-decoration-thickness:2px; }
@@ -111,6 +111,7 @@
 </style>
 </head>
 <body>
+<div id="splash"><div class="flag" role="img" aria-label="Swedish flag"></div><h1>Welcome to learning Swedish</h1><p style="font-size:18px">One short exercise a day: read, answer, practise and speak.</p><div class="foot">Created by Aleksandar Marković</div></div>
 <main id="app"></main>
 <div id="popup"></div>
 <nav id="nav" style="display:none"></nav>
@@ -787,7 +788,7 @@ if (S.lgenres.length === Object.keys(LG).length) S.lgenres = [];
 const noPages = (k, v) => k === 'pages' && Array.isArray(v) ? undefined : v;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S, noPages)); return true; } catch (e) { return false; } };
 
-let view = S.onboarded ? 'today' : 'welcome', talk = null, lFilter = 'all', lLevel = S.level, gGroup = 'all', gQuery = '';
+let view = S.onboarded ? 'today' : 'pick', talk = null, lFilter = 'all', lLevel = S.level, gGroup = 'all', gQuery = '';
 
 /* ============ IKONER ============ */
 const IC = {
@@ -878,7 +879,7 @@ function tab(v) {
   else { pend = v; history.go(1 - n); }
 }
 window.addEventListener('popstate', e => {
-  if (!S.onboarded) { stack = ['today']; return show('welcome'); }
+  if (!S.onboarded) { stack = ['today']; return show('pick'); }
   if (pend) { const v = pend; pend = null; stack = v === 'today' ? ['today'] : ['today', v]; return show(v); }
   if ($('popup').style.display === 'block') { closePopup(); return hist('pushState', stack.length - 1); } // Back closes the word first
   stack.length = Math.max(1, Math.min(stack.length, ((e.state && e.state.d) || 0) + 1));
@@ -893,7 +894,7 @@ function renderNav() {
 }
 function render() {
   renderNav();
-  ({ welcome:rWelcome, pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
+  ({ pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
 }
 const topBar = right => `<div class="between" style="margin-bottom:14px"><button class="icon" aria-label="Back" onclick="goBack()">${ic('back')}</button>${right || ''}</div>`;
 const barHtml = x => `<div class="bar"><i style="width:${pct(x)}%"></i></div>`;
@@ -901,13 +902,10 @@ const seg = (list, cur, fn) => `<div class="seg">${list.map(v => `<button class=
 const rowBtn = (icon, t, sub, act) => `<button class="item" onclick="${act}"><span class="dot">${ic(icon)}</span><span><b>${t}</b>${sub ? `<span class="muted">${sub}</span>` : ''}</span><span></span></button>`;
 
 /* ============ UVOD I NIVO ============ */
-const FOOT = '<div class="foot">Created by Aleksandar Marković</div>';
 const CAN = { A1:'I know a few words, or nothing yet', A2:'I manage simple everyday things', B1:'I can talk about my life and plans', B2:'I can discuss and explain my opinion', C1:'I read demanding texts with ease', C2:'I understand almost everything' };
 const isCourse = v => !!COURSE[v];
-function rWelcome(a) {
-  a.innerHTML = `<div class="welcome"><div class="flag" role="img" aria-label="Swedish flag"></div><h1>Welcome to learning Swedish</h1>
-    <p style="font-size:18px">One short exercise a day: read, answer, practise and speak.</p><button class="btn wide" onclick="show('pick')">Get started</button>${FOOT}</div>`;
-}
+// first screen: shown at every start, over the page that is already loading below. A tap skips it.
+{ const x = $('splash'), end = () => x.remove(); x.onclick = end; x.addEventListener('animationend', e => { if (e.target === x) end(); }); setTimeout(end, 2600); }
 const GUIDE = [
   ['home', 'Today: one exercise a day', 'This is the main thing. The app puts it together for you, so just tap Start.', ['Read a short text. Tap any word to see what it means.', 'Answer questions about the text.', 'Learn a grammar rule and practise it. Rules you get wrong come back.', 'Some days you also listen to a dialogue or a sentence.', 'Go through your words. A word you know comes back later and later.', 'Say something aloud.']],
   ['cap', 'From one level to the next', `Every 10th day has a small test with 10 questions. You can't fail it. After 40 days in A1, and more in higher levels, you take an exam in reading, grammar, listening and speaking.`, ['You pass with 80% in total and at least 60% in each graded part.', 'If you miss a part, you practise 3 more days and repeat only that part.']],
