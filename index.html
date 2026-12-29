@@ -94,7 +94,7 @@
   .steps { margin:0; padding-left:22px; font-size:17px; } .steps li { padding:5px 0; } .steps small { display:block; font-size:14px; opacity:.85; margin:0; } .steps .ok { opacity:.55; text-decoration:line-through; } .steps .now { font-weight:700; }
   nav button { position:relative; } .badge { position:absolute; top:2px; left:calc(50% + 10px); min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#C62F22; color:#fff; font:700 12px/20px var(--ui); text-align:center; }
   .sheet .q { margin:0 0 4px; } .num { display:grid; grid-template-columns:58px 1fr 58px; gap:10px; margin:14px 0; } .num button { border:0; border-radius:16px; background:#3A4641; color:#fff; font-size:28px; min-height:58px; } .num input { font:700 30px var(--ui); text-align:center; width:100%; min-width:0; border:0; border-radius:16px; background:#fff; color:var(--ink); } .sheet .seg { background:#3A4641; } .sheet .seg button.on { background:var(--rape); color:var(--ink); } #popup .btn.txt { background:none; color:#fff; text-decoration:underline; min-height:44px; }
-  .notice:empty { display:none; } #splash { position:fixed; inset:0; z-index:20; background:var(--bg); display:flex; flex-direction:column; padding:20px 20px calc(24px + env(safe-area-inset-bottom)); animation:splash .4s ease-out 1.6s forwards; } #splash .flag { flex:1; min-height:120px; border-radius:30px; background:linear-gradient(90deg,transparent 30%,#EBC04B 30% 45%,transparent 45%),linear-gradient(#2E5A78 40%,#EBC04B 40% 60%,#2E5A78 60%); margin-bottom:26px; } @keyframes splash { to { opacity:0; visibility:hidden; } } @media (prefers-reduced-motion:reduce) { #splash { animation-duration:.01s; } } .langs { display:flex; flex-wrap:wrap; gap:8px; } .langs button { flex:1 1 30%; min-height:50px; border:2px solid transparent; border-radius:14px; background:var(--paper); font-weight:600; } .langs .on { background:var(--spruce); color:#fff; } .sw { width:52px; height:30px; border-radius:15px; background:#C4C5B8; position:relative; transition:background .15s; } .sw::after { content:''; position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:left .15s; } .sw.on { background:var(--spruce); } .sw.on::after { left:25px; } .gd { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:14px 0; } .gd + .gd { border-top:1px solid var(--bg); } .gd b { font-size:17px; } .gd p { margin:4px 0 0; } .gd ul { margin:8px 0 0; padding-left:20px; } .gd li { margin-bottom:5px; } .more { font-weight:600; background:var(--bg); padding:8px 14px; border-radius:12px; } details[open] .more { display:none; } .wk { display:flex; gap:6px; margin:10px 0 4px; } .wk span { flex:1; text-align:center; font-size:13px; font-weight:600; padding:7px 0; border-radius:10px; background:var(--paper); color:var(--soft); } .wk .on { background:var(--spruce); color:#fff; } .wk .td { box-shadow:inset 0 0 0 2px var(--ink); } .think { margin:0 0 14px; padding-left:20px; color:var(--soft); } .big { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:4px 0; } .shot { width:100%; max-height:260px; object-fit:cover; border-radius:18px; display:block; margin-bottom:12px; } .phr { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } audio { width:100%; margin:10px 0; }
+  .notice:empty { display:none; } #splash { position:fixed; inset:0; z-index:20; background:var(--bg); display:flex; flex-direction:column; padding:20px 20px calc(24px + env(safe-area-inset-bottom)); animation:splash .4s ease-out 1.6s forwards; } #splash .flag { flex:1; min-height:120px; border-radius:30px; background:linear-gradient(90deg,transparent 30%,#EBC04B 30% 45%,transparent 45%),linear-gradient(#2E5A78 40%,#EBC04B 40% 60%,#2E5A78 60%); margin-bottom:26px; } @keyframes splash { to { opacity:0; visibility:hidden; } } @media (prefers-reduced-motion:reduce) { #splash { animation-duration:.01s; } } .bub { font-family:var(--read); font-size:18px; line-height:1.45; background:var(--paper); border-radius:18px 18px 18px 4px; padding:10px 14px; margin:0 40px 8px 0; } .bub.me { background:#DDE7DF; border-radius:18px 18px 4px 18px; margin:0 0 8px 40px; } .langs { display:flex; flex-wrap:wrap; gap:8px; } .langs button { flex:1 1 30%; min-height:50px; border:2px solid transparent; border-radius:14px; background:var(--paper); font-weight:600; } .langs .on { background:var(--spruce); color:#fff; } .sw { width:52px; height:30px; border-radius:15px; background:#C4C5B8; position:relative; transition:background .15s; } .sw::after { content:''; position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:left .15s; } .sw.on { background:var(--spruce); } .sw.on::after { left:25px; } .gd { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:14px 0; } .gd + .gd { border-top:1px solid var(--bg); } .gd b { font-size:17px; } .gd p { margin:4px 0 0; } .gd ul { margin:8px 0 0; padding-left:20px; } .gd li { margin-bottom:5px; } .more { font-weight:600; background:var(--bg); padding:8px 14px; border-radius:12px; } details[open] .more { display:none; } .wk { display:flex; gap:6px; margin:10px 0 4px; } .wk span { flex:1; text-align:center; font-size:13px; font-weight:600; padding:7px 0; border-radius:10px; background:var(--paper); color:var(--soft); } .wk .on { background:var(--spruce); color:#fff; } .wk .td { box-shadow:inset 0 0 0 2px var(--ink); } .think { margin:0 0 14px; padding-left:20px; color:var(--soft); } .big { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:4px 0; } .shot { width:100%; max-height:260px; object-fit:cover; border-radius:18px; display:block; margin-bottom:12px; } .phr { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } audio { width:100%; margin:10px 0; }
   .tok { border:0; border-radius:12px; background:#fff; padding:8px 14px; margin:3px; min-height:46px; font-family:var(--read); font-size:19px; color:var(--ink); box-shadow:0 0 0 1px var(--line); }
   h1, h2, .item b { overflow-wrap:anywhere; }
   .hit { color:var(--ok); } .miss { color:var(--bad); text-decoration:underline; text-decoration-thickness:2px; }
@@ -782,7 +782,7 @@ BUILTIN.push(...[{"id": "esmall", "lv": "A1", "title": "Tio små berättelser", 
 /* ============ STATE ============ */
 const KEY = 'svenska_v4';
 const defaults = { onboarded:false, lang:'sr', level:'A1', prog:{}, day:null, passed:{}, exam:null, examTry:{}, examN:{}, examSeen:{}, last:null,
-  ses:null, rdone:{}, ddone:{}, miss:{}, words:{}, saved:[], wiki:null, lgenres:[], bookId:null, books:[], pos:{}, far:{}, bgoal:0, wk:null, wdone:{}, btest:null, ext:{}, out:null, unit:'page', at:{}, tells:[], big:{}, wgoal:5, rem:{ ex:false, book:false, at:'19:00' }, tdone:{}, recs:[], ldone:{}, cache:{} };
+  ses:null, rdone:{}, ddone:{}, miss:{}, words:{}, saved:[], wiki:null, lgenres:[], paused:{}, xtra:null, had:{}, roled:{}, rhide:false, turn:0, stat:{}, statFrom:'', seenMon:'', bookId:null, books:[], pos:{}, far:{}, bgoal:0, wk:null, wdone:{}, btest:null, ext:{}, out:null, unit:'page', at:{}, tells:[], big:{}, wgoal:5, rem:{ ex:false, book:false, at:'19:00' }, tdone:{}, recs:[], ldone:{}, cache:{} };
 let S;
 try {
   const v4 = localStorage.getItem(KEY), v3 = localStorage.getItem('svenska_v3');
@@ -791,7 +791,9 @@ try {
 } catch (e) { S = Object.assign({}, defaults); }
 if (!S.day) { S.day = {}; Object.values(S.prog).forEach(p => Object.assign(S.day, p.days)); } // days from the earlier version
 S.exam = null; if (S.last && !S.last.parts) S.last = null; // the short test was replaced by the big one
-if (!S.onboarded && !localStorage.getItem(KEY)) { const l = (navigator.language || '').slice(0, 2); S.lang = { sr:'sr', bs:'sr', hr:'hr', es:'es', nl:'nl', el:'el', hi:'hi' }[l] || 'en'; }
+if (!S.onboarded && !localStorage.getItem(KEY)) { const l = (navigator.language || '').slice(0, 2); S.lang = { sr:'sr', bs:'sr', hr:'sr', es:'es', nl:'nl', el:'el', hi:'hi' }[l] || 'en'; }
+if (S.lang === 'hr') { S.lang = 'sr'; S.saved.forEach(w => { if (!w.l) w.l = 'hr'; }); } // Croatian was removed
+S.statFrom = S.statFrom || new Date().toLocaleDateString('sv-SE');
 S.lgenres = []; // genres are no longer chosen: the exercise takes them in turn
 const noPages = (k, v) => k === 'pages' && Array.isArray(v) ? undefined : v;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S, noPages)); return true; } catch (e) { return false; } };
@@ -866,10 +868,15 @@ function showPopup() {
   delete cur.err;
 }
 function closePopup() { $('popup').style.display = 'none'; document.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel')); }
-function keepWord() { if (!S.saved.find(w => w.sv === cur.sv)) S.saved.push({ sv: cur.sv, tr: cur.tr, l: S.lang }); if (S.ses && view === 'session' && !S.ses.tap.includes(cur.sv)) S.ses.tap.push(cur.sv); save(); }
+function keepWord() { if (!S.saved.find(w => w.sv === cur.sv)) S.saved.push({ sv: cur.sv, tr: cur.tr, l: S.lang, x: ctx }), stat().w++; if (S.ses && view === 'session' && !S.ses.tap.includes(cur.sv)) S.ses.tap.push(cur.sv); save(); }
 function dropWord() { S.saved = S.saved.filter(w => w.sv !== cur.sv); if (S.ses) S.ses.tap = S.ses.tap.filter(w => w !== cur.sv); save(); closePopup(); }
 const wordsHtml = t => t.split(/\s+/).map(w => `<span class="w" data-w="${esc(w)}">${esc(w)} </span>`).join('');
-const hookWords = () => { const t = $('text'); if (t) t.onclick = e => { const s = e.target.closest('.w'); if (s) { closePopup(); s.classList.add('sel'); lookup(s.dataset.w); } }; };
+let ctx = '';
+function sentOf(s) { // the sentence around a tapped word
+  const e = x => /[.!?][”"]?$/.test(x.dataset.w); let a = s, b = s; while (a.previousElementSibling && a.previousElementSibling.matches('.w') && !e(a.previousElementSibling)) a = a.previousElementSibling; while (!e(b) && b.nextElementSibling && b.nextElementSibling.matches('.w')) b = b.nextElementSibling;
+  const o = []; for (let x = a; ; x = x.nextElementSibling) { o.push(x.dataset.w); if (x === b) break; } const t = o.join(' '); return t.length < 170 && o.length > 1 ? t : '';
+}
+const hookWords = () => { const t = $('text'); if (t) t.onclick = e => { const s = e.target.closest('.w'); if (s) { closePopup(); s.classList.add('sel'); ctx = sentOf(s); lookup(s.dataset.w); } }; };
 
 /* ============ NAVIGACIJA (radi i dugme Nazad na telefonu) ============ */
 const TABS = ['today', 'books', 'me'];
@@ -886,6 +893,7 @@ function tab(v) {
   else if (n === 1) { stack[1] = v; hist('replaceState', 1); show(v); }
   else { pend = v; history.go(1 - n); }
 }
+try { history.scrollRestoration = 'manual'; } catch (e) {} // a list opens at the top, where the started books and texts are
 window.addEventListener('popstate', e => {
   if (!S.onboarded) { stack = ['today']; return show('pick'); }
   if (pend) { const v = pend; pend = null; stack = v === 'today' ? ['today'] : ['today', v]; return show(v); }
@@ -895,14 +903,14 @@ window.addEventListener('popstate', e => {
 });
 function renderNav() {
   const n = $('nav');
-  if (!S.onboarded || ['session', 'exam', 'story', 'talk', 'tell'].includes(view)) { n.style.display = 'none'; return; }
+  if (!S.onboarded || ['session', 'exam', 'story', 'talk', 'tell', 'extra'].includes(view)) { n.style.display = 'none'; return; }
   n.style.display = 'block';
   const on = TABS.includes(view) ? view : TABS.includes(stack[1]) ? stack[1] : 'today';
   n.innerHTML = '<div>' + [['today','Today','home'], ['books','Books','books'], ['me','Me','me']].map(i => `<button class="${on === i[0] ? 'on' : ''}" onclick="tab('${i[0]}')"><span>${ic(i[2])}</span>${i[1]}${i[0] === 'books' && goalLeft() ? `<em class="badge" aria-label="${goalLeft()} pages left this week">${goalLeft()}</em>` : ''}</button>`).join('') + '</div>';
 }
 function render() {
   renderNav();
-  ({ pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, remind:rRemind, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
+  ({ pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, remind:rRemind, extra:rExtra, month:rMonth, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
 }
 const topBar = right => `<div class="between" style="margin-bottom:14px"><button class="icon" aria-label="Back" onclick="goBack()">${ic('back')}</button>${right || ''}</div>`;
 const barHtml = x => `<div class="bar"><i style="width:${pct(x)}%"></i></div>`;
@@ -915,12 +923,12 @@ const isCourse = v => !!COURSE[v];
 // first screen: shown at every start, over the page that is already loading below. A tap skips it.
 { const x = $('splash'), end = () => x.remove(); x.onclick = end; x.addEventListener('animationend', e => { if (e.target === x) end(); }); setTimeout(end, 2600); }
 const GUIDE = [
-  ['home', 'Today: one exercise a day', 'This is the main thing. The app puts it together for you, so just tap Start.', ['Read a short text.', 'Answer questions about the text.', 'Learn a grammar rule and practise it. Rules you get wrong come back.', 'Some days you also listen to a dialogue or a sentence.', 'Go through your words. A word you know comes back later and later.', 'Say something aloud.']],
+  ['home', 'Today: one exercise a day', 'This is the main thing. The app puts it together for you, so just tap Start.', ['Read a short text.', 'Answer questions about the text.', 'Learn a grammar rule and practise it. Rules you get wrong come back.', 'On other days you translate sentences, fix mistakes or do mixed grammar. They take turns.', 'Some days you also listen to a dialogue. Answer the questions first, then you see the text.', 'Go through your words. You see each word in the sentence where you found it. A word you know comes back later and later.', 'Say something aloud. On some days you talk in a role: the app plays the waiter or the doctor, and you answer.']],
   ['star', 'Tap a word to translate it', 'This works in the text of the daily exercise and in books you read in the app. The words you tap are saved in My words, and you practise them in the daily exercise.', ['Choose your language under Me, Settings and backup. Grammar is explained in the same language.', 'Translation needs internet.']],
   ['cap', 'From one level to the next', `Every 10th day has a small test with 10 questions. You can't fail it. After 40 days in A1, and more in higher levels, you take an exam in reading, grammar, listening and speaking.`, ['You pass with 80% in total and at least 60% in each graded part.', 'If you miss a part, you practise 3 more days and repeat only that part.']],
   ['quiz', 'If you miss a day', 'Nothing is lost. The goal is 5 days a week, and you can change it. After a longer break you start with a review.', []],
   ['books', 'Books: when you feel like it', 'Short stories for A1 to B1 and free Swedish classics to read in the app, and links to newer ones. You can set a number of pages per week. Books do not affect your level.', []],
-  ['me', 'Me: extra practice', 'Everything you can do besides the daily exercise.', ['Choose a text yourself or read the news.', 'Tell a story, answer by voice or read aloud.', 'Look up your words and all grammar rules.', 'Turn on reminders for the exercise or for reading.', 'Save a copy of your progress. It is only on this device.']],
+  ['me', 'Me: extra practice', 'Everything you can do besides the daily exercise.', ['Choose a text yourself or read the news.', 'Translate sentences or fix mistakes, as much as you like.', 'Tell a story, talk in a role, answer by voice or read aloud.', 'See your month: days, words, right answers and the rules that need more work.', 'Look up your words and all grammar rules.', 'Turn on reminders for the exercise or for reading.', 'Save a copy of your progress. It is only on this device.']],
   ['grammar', 'What you can learn', 'A1 to B2 is a course with grammar. C1 and C2 are reading and conversation without a grammar course.', []]
 ];
 const guideHtml = () => GUIDE.map(g => `<div class="gd"><span class="dot">${ic(g[0])}</span><div><b>${g[1]}</b><p>${g[2]}</p>${g[3].length ? `<ul>${g[3].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
@@ -933,7 +941,7 @@ function rPick(a) {
 }
 function setLevel(v) { S.level = v; lLevel = v; save(); }
 function pickLevel(v) {
-  const first = !S.onboarded; if (v !== S.level) S.ses = null;
+  const first = !S.onboarded; if (v !== S.level) stash();
   setLevel(v); S.onboarded = true; save();
   if (first) { stack = ['today']; show('today'); } else tab('today');
 }
@@ -962,11 +970,11 @@ function stairs() {
 
 /* ============ DANAS ============ */
 function suggestLesson() {
-  const un = LESSONS.filter(l => l.level === S.level && !S.ldone[l.id]), mine = un.filter(l => S.lgenres.includes(l.genre)), pool = mine.length ? mine : un, n = {};
+  const all = LESSONS.filter(l => l.level === S.level && !S.ldone[l.id]), fresh = all.filter(l => !S.paused[l.id]), un = fresh.length ? fresh : all, mine = un.filter(l => S.lgenres.includes(l.genre)), pool = mine.length ? mine : un, n = {};
   LESSONS.forEach(l => { if (S.ldone[l.id]) n[l.genre] = (n[l.genre] || 0) + 1; });
   return pool.slice().sort((x, y) => (n[x.genre] || 0) - (n[y.genre] || 0))[0]; // least read genre first, a finished text never comes back
 }
-const STEP = { read:'Read a text', ask:'Answer questions about it', rule:'Learn a grammar rule', drill:'Practise grammar', warm:'Quick review', mini:'Small test: 10 questions', hear:'Listen', words:'Go through your words', speak:'Say two things aloud', tell:'Tell a short story', news:'Read the news' };
+const STEP = { read:'Read a text', ask:'Answer questions about it', rule:'Learn a grammar rule', drill:'Practise grammar', warm:'Quick review', mini:'Small test: 10 questions', trans:'Translate three sentences', fix:'Fix three mistakes', role:'Talk in a role', hear:'Listen', words:'Go through your words', speak:'Say two things aloud', tell:'Tell a short story', news:'Read the news' };
 // rules are spread over the level, so there is time to practise between them
 function dueRule(v, n) { const all = COURSE[v] || [], left = rulesLeft(v); return left.length && all.length - left.length < Math.ceil((n + 1) * all.length / (DAYS[v] * .85)) ? left[0] : null; }
 const longBreak = () => !doneToday() && lastGap() >= 14;
@@ -976,8 +984,8 @@ function plan(text, news, back) {
   const mini = c && n % 10 === 9, rule = c && !mini ? dueRule(v, n) : null, hear = c && n % 3 === 2 && !mini, dlg = hear && n % 6 === 2 ? DLG.find(d => d.level === v && !S.ddone[d.id]) : null;
   if (first && lastGap() >= 4) st.push('warm');
   if (news) st.push('news'); else if (text !== null) st.push('read', 'ask');
-  if (rule) st.push('rule'); if (mini) st.push('mini'); else if (c || text === null) st.push('drill'); if (hear) st.push('hear');
-  st.push('words', news || tellDay() ? 'tell' : 'speak');
+  if (rule) st.push('rule'); if (mini) st.push('mini'); else if (rule) st.push('drill'); else if (c || text === null) st.push(['trans', 'fix', 'drill'][S.turn % 3]); if (hear) st.push('hear');
+  st.push('words', news || tellDay() ? 'tell' : first && n % 3 === 0 && heardAny(v) ? 'role' : 'speak');
   return { steps: st, rule, dlg: dlg && dlg.id };
 }
 function rToday(a) {
@@ -988,15 +996,18 @@ function rToday(a) {
     const x = S.big[v], on = x && (x.cur || Object.keys(x.parts).length);
     a.innerHTML = head + `<div class="act lake" style="min-height:210px">${ic('cap')}<span><b>${on ? 'Continue your ' + v + ' exam' : 'You are ready for the ' + v + ' exam'}</b><small>${partsOf(v).map(p => PART[p][0]).join(', ')}. About 40 minutes. You can take a break between the parts.</small></span></div><button class="btn wide" onclick="go('exam')">${on ? 'Continue' : 'Go to the exam'}</button>${done ? '' : `<button class="btn wide alt" style="margin-top:10px" onclick="startDay()">Do today's exercise first</button>`}<div style="margin-top:20px">${weekHtml()}</div>`; return;
   }
-  if (done && !s) { a.innerHTML = head + `<div class="act spruce" style="min-height:190px">${ic('check')}<span><b>Done for today</b><small>Come back tomorrow for the next one.</small></span></div>${prg}<button class="btn wide alt" style="margin-top:14px" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : 'One more'}</button>`; return; }
+  if (done && !s) { a.innerHTML = head + monNote() + `<div class="act spruce" style="min-height:190px">${ic('check')}<span><b>Done for today</b><small>Come back tomorrow for the next one.</small></span></div>${prg}<button class="btn wide alt" style="margin-top:14px" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : 'One more'}</button>`; return; }
   const p = s || plan(t || LIX[v] ? undefined : null, false, back), gap = lastGap();
-  a.innerHTML = head + (!s && gap >= 4 ? `<div class="notice">Welcome back! ${back ? 'Today is only review.' : 'You start with a short review.'} Your progress is where you left it.</div>` : '') + `<div class="act spruce" style="min-height:0">${ic(t && !p.back ? t.genre : 'both')}<span><b lang="sv">${p.news ? 'Nyheter från 8 Sidor' : p.back ? 'Review' : t ? esc(t.title) : LIX[v] ? 'A new text from Wikipedia' : 'Practice'}</b></span>
+  a.innerHTML = head + monNote() + (!s && gap >= 4 ? `<div class="notice">Welcome back! ${back ? 'Today is only review.' : 'You start with a short review.'} Your progress is where you left it.</div>` : '') + `<div class="act spruce" style="min-height:0">${ic(t && !p.back ? t.genre : 'both')}<span><b lang="sv">${p.news ? 'Nyheter från 8 Sidor' : p.back ? 'Review' : t ? esc(t.title) : LIX[v] ? 'A new text from Wikipedia' : 'Practice'}</b></span>
       <ol class="steps">${p.steps.map((x, i) => `<li class="${s && i < s.step ? 'ok' : s && i === s.step ? 'now' : ''}">${STEP[x]}${x === 'rule' ? `<small lang="sv">${esc(p.rule)}</small>` : ''}</li>`).join('')}</ol></div>
     <button class="btn wide" ${wBusy ? 'disabled' : ''} onclick="startDay()">${wBusy ? 'Finding a text…' : s ? 'Continue' : 'Start'}</button><div style="margin:20px 0">${prg}</div>`;
 }
 // 8 Sidor: real news in easy Swedish. The articles are read on its own site.
+// a text you started waits here with its place in the exercise when you open another one
+function stash() { const s = S.ses, t = s && lesson(s.id); if (t && !s.over) S.paused[s.id] = { s, t: LESSONS.includes(t) ? null : t, at: Date.now() }; S.ses = null; talk = null; }
+const started = () => (S.ses && !S.ses.over && lesson(S.ses.id) ? [S.ses] : []).concat(Object.values(S.paused).sort((x, y) => y.at - x.at).map(x => x.s));
 function startNews() {
-  if (S.ses && S.ses.step > 0 && !S.ses.over && !confirm('You have an exercise in progress. Read the news instead?')) return;
+  if (S.ses && S.ses.news && !S.ses.over) return go('session'); stash();
   S.ses = Object.assign(plan(undefined, true), { id: null, news: true, level: S.level, step: 0, tap: [], z: null, right: 0, asked: 0 }); save(); go('session');
 }
 function rNews(a, s, top) {
@@ -1007,15 +1018,16 @@ function rNews(a, s, top) {
 async function addWord() {
   const w = clean($('nw').value.trim().toLowerCase()); if (!w) return; $('nmsg').textContent = 'Translating…';
   const r = await translate(w, S.lang); if (!r.text) { if ($('nmsg')) $('nmsg').textContent = r.error; return; }
-  if (!S.saved.some(x => x.sv === w)) S.saved.push({ sv: w, tr: r.text, l: S.lang }); if (S.ses && !S.ses.tap.includes(w)) S.ses.tap.push(w); if (view === 'session') { keepY(); if ($('nw')) $('nw').focus(); } else save();
+  if (!S.saved.some(x => x.sv === w)) S.saved.push({ sv: w, tr: r.text, l: S.lang }), stat().w++; if (S.ses && !S.ses.tap.includes(w)) S.ses.tap.push(w); if (view === 'session') { keepY(); if ($('nw')) $('nw').focus(); } else save();
 }
 async function startDay(id) {
   if (wBusy) return;
+  if (id && S.paused[id]) { const x = S.paused[id]; stash(); if (x.t) S.wiki = x.t; S.ses = x.s; delete S.paused[id]; save(); return go('session'); }
   if (!S.ses || id) {
     const back = !id && longBreak(); let t = id ? lesson(id) : back ? null : suggestLesson();
     if (!t && !back && LIX[S.level]) { t = await wikiText(); if (view !== 'today' && view !== 'texts') return; }
     const p = plan(t ? undefined : null, false, back);
-    S.ses = Object.assign(p, { id: t ? t.id : null, level: S.level, step: 0, tap: [], z: null, right: 0, asked: 0 }); save();
+    stash(); S.ses = Object.assign(p, { id: t ? t.id : null, level: S.level, step: 0, tap: [], z: null, right: 0, asked: 0 }); save();
   }
   go('session');
 }
@@ -1023,6 +1035,7 @@ function nextStep() { const s = S.ses; s.step++; s.z = null; s.wq = null; s.sp =
 function finishDay() {
   const s = S.ses; if (s.over) return; s.over = true; s.first = !doneToday();
   S.day[todayKey()] = 1; prog(s.level).days[todayKey()] = 1;
+  if (!s.rule && s.steps.some(x => ['trans', 'fix', 'drill'].includes(x))) S.turn++; if (s.id && !S.ldone[s.id]) stat().t++;
   if (s.id) S.ldone[s.id] = 1; if (s.rule) S.rdone[s.rule] = 1; if (s.dlg) S.ddone[s.dlg] = 1;
 }
 function rSession(a) {
@@ -1043,6 +1056,8 @@ function rSession(a) {
   } else if (st === 'drill') {
     if (!s.z) s.z = Object.assign(mkZ(drillItems(s.rule, s.level)), { redo: true }); if (!s.z.qs.length) return nextStep();
     rQ(a, s.z, top, '', nextStep);
+  } else if (st === 'trans' || st === 'fix') {
+    if (!s.z) s.z = pracZ(st, s.level); if (s.z.i >= s.z.qs.length) return nextStep(); rPrac(a, s.z, top, nextStep);
   } else if (st === 'warm') {
     if (!s.z) s.z = mkZ(Object.keys(S.rdone).length || Object.keys(S.miss).length ? drillItems(null, s.level, s.back ? 8 : 5) : []); if (!s.z.qs.length) return nextStep();
     rQ(a, s.z, top, '', nextStep);
@@ -1055,12 +1070,13 @@ function rSession(a) {
     if (!s.z) s.z = mkZ(dictItems(s.level)); rQ(a, s.z, top, '', nextStep);
   } else if (st === 'hear') {
     const d = DLG.find(x => x.id === s.dlg); if (!s.z) s.z = mkZ(d.qs.map(q => ({ q: q[0], a: q[1], w: q[2], r: '' })));
-    rQ(a, s.z, top + `<h2 lang="sv">${esc(d.title)}</h2><button class="btn wide alt" onclick="playDlg()">${ic('sound')}Play the dialogue</button><p class="muted" style="margin-top:8px">Listen as many times as you like.</p>`, `<details class="g"><summary><b>Show the text</b></summary><div class="in" lang="sv">${d.lines.map(l => `<p class="ex">${l[0]}: ${esc(l[1])}</p>`).join('')}</div></details>`, nextStep);
+    if (s.z.over) { a.innerHTML = top + `<h2 lang="sv">${esc(d.title)}</h2><p class="muted">Now read what you heard. Tap a word to translate it.</p><div id="text">${d.lines.map(l => `<div class="bub ${l[0] === 'B' ? 'me' : ''}" lang="sv">${wordsHtml(l[1])}</div>`).join('')}</div><button class="btn wide alt" style="margin:14px 0 10px" onclick="playDlg()">${ic('sound')}Listen once more</button><button class="btn wide" onclick="nextStep()">Continue</button>`; hookWords(); return; }
+    rQ(a, s.z, top + `<h2 lang="sv">${esc(d.title)}</h2><button class="btn wide alt" onclick="playDlg()">${ic('sound')}Play the dialogue</button><p class="muted" style="margin-top:8px">Listen as many times as you like. You see the text after the questions.</p>`, `<details class="g"><summary><b>No sound?</b><div class="muted">Show the text now</div></summary><div class="in" lang="sv">${d.lines.map(l => `<p class="ex">${l[0]}: ${esc(l[1])}</p>`).join('')}</div></details>`, () => show('session'));
   } else if (st === 'words') rCards(a, s, top);
   else if (st === 'tell') { if (!s.tell) { s.tell = newTell(); if (s.news) s.tell.own = ['Vad läste du om i dag?', ['Vad har hänt?', 'Var hände det?', 'Vad tycker du om det?']]; save(); } rTell(a, s.tell, top, nextStep); }
   else {
-    if (!s.sp) { s.sp = speakItems(t, s.level); s.si = 0; save(); }
-    if (!talk) talk = newTalk(s.sp.kind, s.sp.items, s.si);
+    if (!s.sp) { if (st === 'role') { const id = pickRole(s.level); S.roled[id] = (S.roled[id] || 0) + 1; s.sp = { role: id }; } else s.sp = speakItems(t, s.level); s.si = 0; save(); }
+    if (!talk) talk = s.sp.role ? roleTalk(s.sp.role, s.si) : newTalk(s.sp.kind, s.sp.items, s.si);
     if (talk.i >= talk.items.length) return nextStep();
     rTalk(a, top);
   }
@@ -1104,7 +1120,7 @@ function keepY() { const y = window.scrollY; save(); render(); window.scrollTo(0
 function answer(k) { if (Z.shown) return; Z.pick = k; if (Z.exam) return keepY(); checkQ(); }
 function checkQ() {
   const q = zq(); Z.shown = true; Z.ok = q.o ? orderOk() : Z.opts[Z.pick] === q.a;
-  if (S.ses && view === 'session') { S.ses.asked++; if (Z.ok) S.ses.right++; }
+  if (S.ses && view === 'session') { S.ses.asked++; if (Z.ok) S.ses.right++; } if (!Z.exam && Z !== S.btest) tally(Z.ok, q.r);
   if (Z === S.btest && Z.ok) Z.right++; if (Z.bad) { if (Z.ok) Z.good++; else Z.bad.push(q.r); }
   mark(q.r, Z.ok); if (!Z.ok && Z.redo && !q.again) Z.qs.push(Object.assign({}, q, { again: true })); // a missed exercise comes back once
   keepY();
@@ -1133,6 +1149,7 @@ function autoQ(text, n, own) {
 /* ============ REČI ============ */
 const GAPS = [1, 3, 7, 16, 35];
 const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return todayKey(d); };
+const markW = (t, w) => t.split(' ').map(x => clean(x.toLowerCase()) === w ? `<b style="color:var(--ink)">${esc(x)}</b>` : esc(x)).join(' ');
 function rCards(a, s, top) {
   if (!s.wq) {
     const due = S.saved.map(w => w.sv).filter(w => !s.tap.includes(w) && (!(S.words[w] || {}).due || S.words[w].due <= todayKey()));
@@ -1140,12 +1157,12 @@ function rCards(a, s, top) {
   }
   if (s.wi >= s.wq.length) return nextStep();
   const w = s.wq[s.wi], x = S.saved.find(q => q.sv === w); if (!x) { s.wi++; return rCards(a, s, top); }
-  a.innerHTML = top + `<h2>Your words</h2><p class="muted">${s.wi + 1} of ${s.wq.length}. Say the meaning to yourself, then check.</p><div class="panel" style="text-align:center;padding:36px 18px"><div class="between"><span style="width:46px"></span><span style="font-family:var(--read);font-size:32px;font-weight:600" lang="sv">${esc(w)}</span><button class="icon" style="background:var(--bg)" aria-label="Listen" onclick="say(S.ses.wq[S.ses.wi])">${ic('sound')}</button></div><div style="font-size:22px;min-height:34px;margin-top:14px">${s.wopen ? esc(x.tr) : ''}</div></div>
+  a.innerHTML = top + `<h2>Your words</h2><p class="muted">${s.wi + 1} of ${s.wq.length}. Say the meaning to yourself, then check.</p><div class="panel" style="text-align:center;padding:36px 18px"><div class="between"><span style="width:46px"></span><span style="font-family:var(--read);font-size:32px;font-weight:600" lang="sv">${esc(w)}</span><button class="icon" style="background:var(--bg)" aria-label="Listen" onclick="say(S.ses.wq[S.ses.wi])">${ic('sound')}</button></div><div style="font-size:22px;min-height:34px;margin-top:14px">${s.wopen ? esc(x.tr) : ''}</div>${x.x ? `<p lang="sv" style="font-family:var(--read);font-size:18px;margin:14px 0 0;color:var(--soft)">${markW(x.x, w)}</p>` : ''}</div>
     ${s.wopen ? `<div class="grid"><button class="btn alt" onclick="card(false)">Not yet</button><button class="btn" onclick="card(true)">I knew it</button></div>` : `<button class="btn wide" onclick="S.ses.wopen=true;keepY()">Show the meaning</button>`}`;
 }
 function card(ok) {
   const s = S.ses, w = s.wq[s.wi], c = S.words[w] = Object.assign({ n: 0 }, S.words[w]);
-  if (!s.wre[w]) { if (ok) { c.due = plus(GAPS[Math.min(c.n, 4)]); c.n++; } else { c.n = 0; c.due = plus(1); } }
+  if (!s.wre[w]) { if (ok) { c.due = plus(GAPS[Math.min(c.n, 4)]); c.n++; if (c.n === 3) stat().k++; } else { c.n = 0; c.due = plus(1); } }
   if (!ok && !s.wre[w]) s.wq.push(w); s.wre[w] = 1; s.wi++; s.wopen = false; save(); render();
 }
 function rWords(a) {
@@ -1161,12 +1178,12 @@ function ruleHtml(t) {
 }
 function rRule(a) { a.innerHTML = topBar() + ruleHtml(ruleT) + `<button class="btn wide" style="margin-top:12px" onclick="goBack()">Back</button>`; }
 /* ============ JEZIK SA KOJEG SE UČI ============ */
-const LANGS = [['sr','Srpski'], ['hr','Hrvatski'], ['en','English'], ['es','Español'], ['nl','Nederlands'], ['el','Ελληνικά'], ['hi','हिन्दी']];
+const LANGS = [['sr','Srpski'], ['en','English'], ['es','Español'], ['nl','Nederlands'], ['el','Ελληνικά'], ['hi','हिन्दी']];
 const UI_SR = ['Gramatika', 'Dodirni pravilo da vidiš objašnjenje i primere.', 'Kako se gradi', 'Primeri', 'Traži: bisats, množina, inte…', 'Sve'];
 const gu = i => (GL[S.lang] ? GL[S.lang].ui : UI_SR)[i];
 const ggL = () => GL[S.lang] ? GL[S.lang].gg : GG;
 let gramC = [], gramFor = '';
-function gramL() { // every rule in the chosen language, Croatian reads the Serbian ones
+function gramL() { // every rule in the chosen language
   if (gramFor === S.lang) return gramC; const l = GL[S.lang]; gramFor = S.lang;
   return gramC = !l ? GRAMMAR : GRAMMAR.map(g => { const t = l.g[g[2]]; return [g[0], g[1], g[2], t[0], t[1], t[2] === 0 ? g[5] : t[2], g[6].map((e, i) => [e[0], t[3][i]]), t[4] || '']; });
 }
@@ -1650,7 +1667,7 @@ function weeksRow() { let n = 0, o = S.wdone[monday()] ? 0 : -1; while (S.wdone[
 function setGoal(n) { S.bgoal = n; if (n && wk().n >= n) S.wdone[monday()] = 1; else delete S.wdone[monday()]; keepY(); renderNav(); }
 function countPage(id, i) { // a page counts once, the first time you finish it
   if (i < (S.far[id] || 0)) return; S.far[id] = i + 1;
-  const w = wk(); w.n++; w.read.push([id, i]); if (S.bgoal && w.n >= S.bgoal) S.wdone[w.m] = 1;
+  stat().p++; const w = wk(); w.n++; w.read.push([id, i]); if (S.bgoal && w.n >= S.bgoal) S.wdone[w.m] = 1;
 }
 function goalHtml() {
   const w = wk(), left = goalLeft(), row = weeksRow();
@@ -1819,15 +1836,15 @@ function catHtml() {
 let eLv = '', eFor = '';
 function rBooks(a) {
   if (eFor !== S.level) { eFor = S.level; eLv = ['A1','A2'].includes(S.level) ? S.level : 'B1'; }
-  const mine = allBooks().filter(x => x.id in S.pos).map(x => ({ t: S.at[x.id] || 0, end: S.pos[x.id] >= pagesN(x), h: () => shelfItem(x) })).concat(Object.keys(S.ext).map(k => ({ t: S.ext[k].t, end: S.ext[k].done, h: () => extItem(k) }))).sort((x, y) => x.end - y.end || y.t - x.t), fresh = BUILTIN.filter(x => !(x.id in S.pos)), gs = Object.keys(BG).filter(g => CAT.some(b => b.genre === g && !!b.id === (bWhere === 'app')));
-  a.innerHTML = `<h2>Books</h2>${mine.length ? `<h3 style="margin-top:14px">You are reading</h3>${mine.map(x => x.h()).join('')}` : ''}${goalHtml()}${fresh.length ? `<h3>Easy to start with</h3>${seg(['A1','A2','B1'].map(v => [v, v]), eLv, v => `eLv='${v}';keepY()`)}<p class="muted" style="margin:10px 0">${{ A1:'Very short stories with simple sentences.', A2:'Short stories, most of them in the past tense.', B1:'Longer stories with more words.' }[eLv]}</p>${fresh.filter(x => x.lv === eLv).map(shelfItem).join('') || `<div class="panel">You have started or finished all ${eLv} stories.</div>`}` : ''}
+  const begun = allBooks().filter(x => x.id in S.pos).map(x => ({ t: S.at[x.id] || 0, end: S.pos[x.id] >= pagesN(x), h: () => shelfItem(x) })).concat(Object.keys(S.ext).map(k => ({ t: S.ext[k].t, end: S.ext[k].done, h: () => extItem(k) }))).sort((x, y) => x.end - y.end || y.t - x.t), mine = begun.filter(x => !x.end), ended = begun.filter(x => x.end), fresh = BUILTIN.filter(x => !(x.id in S.pos)), gs = Object.keys(BG).filter(g => CAT.some(b => b.genre === g && !!b.id === (bWhere === 'app')));
+  a.innerHTML = `<h2>Books</h2>${mine.length ? `<h3 style="margin-top:14px">You are reading</h3>${mine.map(x => x.h()).join('')}` : ''}${ended.length ? `<details class="g" style="margin-top:8px"><summary><b>Finished</b><div class="muted">${ended.length} ${ended.length === 1 ? 'book' : 'books'}</div></summary><div class="in" style="padding:0 0 8px">${ended.map(x => x.h()).join('')}</div></details>` : ''}${goalHtml()}${fresh.length ? `<h3>Easy to start with</h3>${seg(['A1','A2','B1'].map(v => [v, v]), eLv, v => `eLv='${v}';keepY()`)}<p class="muted" style="margin:10px 0">${{ A1:'Very short stories with simple sentences.', A2:'Short stories, most of them in the past tense.', B1:'Longer stories with more words.' }[eLv]}</p>${fresh.filter(x => x.lv === eLv).map(shelfItem).join('') || `<div class="panel">You have started or finished all ${eLv} stories.</div>`}` : ''}
     <h3>All books</h3>${seg([['app','Read here'],['web','On other sites']], bWhere, k => `setBW('${k}')`)}<p class="muted" style="margin:10px 0">${bWhere === 'app' ? `${FREE.length} free Swedish classics. Tap any word to translate it. Most are hard, C1 and up.` : 'Newer books. The link opens the page of that book. When you come back, you can note how far you got.'}</p>
     ${bWhere === 'app' ? `<div id="allb">${allHtml()}</div>` : ''}<input type="text" id="bq" aria-label="Search books" placeholder="Search title or author" value="${esc(bQuery)}" oninput="bQuery=this.value;bShow=20;$('cat').innerHTML=catHtml()">
     <div class="filters" style="margin:12px -16px 10px"><button class="chip ${bGenre === 'all' ? 'on' : ''}" onclick="setBG('all')">All genres</button>${gs.map(g => `<button class="chip ${bGenre === g ? 'on' : ''}" onclick="setBG('${g}')">${BG[g]}</button>`).join('')}</div><div id="cat">${catHtml()}</div>`;
 }
 function shelfItem(x) {
   const N = pagesN(x), p = Math.min(S.pos[x.id] || 0, N), on = x.id in S.pos;
-  return `<div style="position:relative"><button class="item" onclick="openBook('${x.id}')"><span class="dot" style="background:${S.bookId === x.id ? 'var(--falu);color:#fff' : '#EBDCD6;color:var(--falu)'}">${ic('books')}</span><span><b lang="sv">${esc(x.title)}</b><span class="muted">${x.author ? esc(x.author) + '. ' : ''}${p >= N ? '<strong>Finished</strong>' : on ? '<strong>In progress, page ' + (p + 1) + '</strong> of ' + N : N + (N === 1 ? ' page' : ' pages')}</span></span><span style="width:${on ? 44 : 0}px"></span></button>${on ? `<button class="icon" style="position:absolute;right:10px;top:50%;margin-top:-27px" aria-label="Remove ${esc(x.title)}" onclick="delBook('${x.id}')">${ic('x')}</button>` : ''}</div>`;
+  return `<div style="position:relative"><button class="item" onclick="openBook('${x.id}')"><span class="dot" style="background:${S.bookId === x.id ? 'var(--falu);color:#fff' : '#EBDCD6;color:var(--falu)'}">${ic('books')}</span><span><b lang="sv">${esc(x.title)}</b><span class="muted">${x.author ? esc(x.author) + '. ' : ''}${p >= N ? '<strong>Finished</strong>' : on ? '<strong>In progress, page ' + (p + 1) + ' of ' + N + '</strong>' + barHtml(p / N) : N + (N === 1 ? ' page' : ' pages')}</span></span><span style="width:${on ? 44 : 0}px"></span></button>${on ? `<button class="icon" style="position:absolute;right:10px;top:50%;margin-top:-27px" aria-label="Remove ${esc(x.title)}" onclick="delBook('${x.id}')">${ic('x')}</button>` : ''}</div>`;
 }
 function showBook(id) { if (S.books.some(b => b.id === id)) return openBook(id); bInfo = CAT.find(b => b.id === id); bMsg = ''; go('bookinfo'); }
 function rBookInfo(a) {
@@ -1935,12 +1952,13 @@ const saidNow = () => (talk.said + ' ' + talk.part).trim();
 function showSaid() { const el = $('said'); if (el) { el.textContent = saidNow(); el.className = 'said'; } }
 function nextTalk() { stopTalk(); talk.i++; if (view === 'session') { S.ses.si = talk.i; save(); } talk.res = null; talk.err = ''; talk.said = talk.part = ''; talk.counted = false; render(); window.scrollTo(0, 0); }
 function rTalk(a, top) {
+  if (talk.role) { top += roleHtml(); if (!SR) return rRoleRead(a, top); }
   if (!SR) { a.innerHTML = top + `<h2>Speaking needs Chrome</h2><p>This browser cannot turn speech into text. Say the sentences aloud anyway, or open the app in Google Chrome.</p>${talk.items.map(x => `<p class="text" lang="sv">${esc(typeof x === 'string' ? x : x[0])}</p>`).join('')}<button class="btn wide" onclick="${view === 'session' ? 'nextStep()' : view === 'exam' ? 'spNext()' : 'goBack()'}">Continue</button>`; return; }
   const it = talk.items[talk.i], r = talk.res, read = talk.kind === 'read';
   let body;
   if (read) {
     let k = 0; const ws = it.split(' ').map(w => { const n = toks(w).length, h = r && r.hit.slice(k, k + n).every(Boolean); k += n; return r && n ? `<span class="${h ? 'hit' : 'miss'}">${esc(w)}</span>` : esc(w); }).join(' ');
-    body = `<h2>Read aloud</h2><p class="text" lang="sv" style="font-size:25px;line-height:1.5">${ws}</p><button class="chip" onclick="say(talk.items[talk.i])">${ic('sound')}Listen first</button>`;
+    body = `<h2>${talk.role ? 'Your line' : 'Read aloud'}</h2><p class="text" lang="sv" style="font-size:25px;line-height:1.5">${talk.hide && !r ? esc(it.split(" ")[0]) + " …" : ws}</p><button class="chip" onclick="say(talk.items[talk.i])">${ic('sound')}Listen first</button>`;
   } else body = `<h2>Answer by voice</h2><p class="text" lang="sv" style="font-size:25px;line-height:1.4;margin-bottom:12px">${esc(it[0])}</p><p>${it[1].length ? 'Use ' + it[1].map(w => `<b>${w}</b>`).join(' and ') + ' and at' : 'At'} least ${it[2]} words.</p>`;
   const fb = !r ? '' : read
     ? `<div class="panel"><b>${r.pass ? 'Well said!' : 'Almost. Try the red words again.'}</b><div class="muted">${pct(r.score)}% of the words were heard.</div></div>`
@@ -2004,14 +2022,14 @@ function stopClock() { clearInterval(tTimer); tTimer = null; }
 function runClock(end) { stopClock(); if (!tLeft) tLeft = TELL_SEC[T.lv]; tTimer = setInterval(() => { tLeft--; const c = $('tclock'); if (!c) return stopClock(); c.textContent = tLeft > 0 ? clock(tLeft) : 'Time is up'; if (tLeft <= 0) { stopClock(); end(); } }, 1000); }
 function tellLive(on) { const b = $('dic'); if (!b) return; b.classList.toggle('live', on); b.innerHTML = ic(on ? 'check' : 'mic'); if (on) runClock(stopDic); else { stopClock(); tellBtn(); } }
 function plainTimer() { stopDic(); const b = $('tplain'); if (tTimer) { stopClock(); b.textContent = 'Go on'; return; } b.textContent = 'Pause'; runClock(() => { b.textContent = 'Timer without microphone'; }); }
-function keepPhrase(i) { const x = topic()[3][i], sv = x[0].toLowerCase(); if (!S.saved.some(w => w.sv === sv)) S.saved.push({ sv, tr: phrTr(i), l: S.lang }); keepY(); }
+function keepPhrase(i) { const x = topic()[3][i], sv = x[0].toLowerCase(); if (!S.saved.some(w => w.sv === sv)) S.saved.push({ sv, tr: phrTr(i), l: S.lang }), stat().w++; keepY(); }
 const parts = t => t.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
 function shadowText() { // one sentence: from the pasted correction, otherwise the one with the first phrase
   const p = topic(), b = parts(T.better || ''); if (b.length) return b.find(s => s.split(' ').length > 4) || b[0];
   return p ? parts(p[2]).find(s => s.toLowerCase().includes(p[3][0][0].toLowerCase())) || parts(p[2])[0] : '';
 }
 async function copyAsk() {
-  const lang = { sr:'Serbian (Latin script)', hr:'Croatian', en:'English', es:'Spanish', nl:'Dutch', el:'Greek', hi:'Hindi' }[S.lang], q = topic();
+  const lang = { sr:'Serbian (Latin script)', en:'English', es:'Spanish', nl:'Dutch', el:'Greek', hi:'Hindi' }[S.lang], q = topic();
   const t = `I am learning Swedish, level ${T.lv}. This is what I said aloud${q ? ' about "' + q[0] + '"' : T.own ? ' about a news article' : ' about a photo I took'}. It was written down by speech recognition, so ignore spelling, punctuation and words that were clearly misheard.\n\n"${T.txt.trim()}"\n\n1. Rewrite it in natural spoken Swedish at my level. Keep my meaning and length. Write the Swedish text on its own first.\n2. Then give only the 1 or 2 most useful improvements, each explained in one short sentence in ${lang}. Do not list small mistakes.`;
   let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { ok = document.execCommand('copy'); } catch (e2) {} x.remove(); }
   $('cmsg').textContent = ok ? 'Copied. Now paste it into the chat.' : 'Copying is not allowed here. Select your text above and copy it by hand.';
@@ -2107,22 +2125,119 @@ async function remStart() {
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.go && S.onboarded && !['session', 'exam', 'story'].includes(view)) tab(e.data.go); });
   await remNote(); await remSetup(); if (view === 'remind') keepY();
 }
+/* ============ PREVOD I ISPRAVLJANJE ============ */
+// Which wrong answer makes a sentence that is surely wrong: [exercise, wrong answer]. Rules that are not here have none.
+const FIX = { 'Personliga pronomen':'11 20', 'Predikat (verb)':'00 20', 'Presens':'00 11 20', 'En och ett':'00 10 20', 'Huvudsats':'10 20', 'Frågor':'00 11', 'Ja, nej, jo':'00 20', 'V2-regeln (omvänd ordföljd)':'00 10', 'Objekt':'10 20', 'Adjektivets böjning':'00', 'Possessiva pronomen':'00 20', 'Genitiv':'20', 'Det är och det finns':'10 20', 'Prepositioner: plats':'00 10 20', 'Infinitiv':'00 10 21', 'Imperativ':'00 10',
+  'Preteritum':'00 10 20', 'Starka och oregelbundna verb':'00 10 20', 'Perfekt':'00 10', 'Bestämd form med adjektiv':'00 10 20', 'Komparation':'00 20', 'Adverb på -t':'00 10', 'Futurum':'00 10', 'Modala hjälpverb':'00', 'Prepositioner: tid':'00 20', 'Här/hit, där/dit':'00 10 20', 'Den här, den där':'00 10 20', 'Reflexiva verb':'00 11 20', 'Konjunktioner':'00 10', 'Bisats':'00 10 20',
+  'BIFF-regeln':'00 10 20', 'Bisats först':'00 10 20', 'Subjunktioner':'00 10', 'Relativ bisats (som)':'00 10', 'Indirekt fråga':'00 10 20', 'Sin, sitt, sina':'00 10 20', 'Pluskvamperfekt':'01 11 20', 'Partikelverb':'00 10 20', 'S-passiv':'10 20', 'Deponens':'00 10 20', 'Konditionalis':'00 10 20',
+  'Fasta prepositioner':'00 10 20', 'Perfekt particip':'00 10 20', 'Presens particip':'00', 'Pronomenets plats':'01 10 20', 'Bli-passiv och vara-passiv':'00 10 20', 'Genom att, utan att, för att':'00 10 20', 'Utbrytning (det är ... som)':'00 10 21', 'Ingen eller inte någon':'00 10 20', 'Textbindning':'00', 'Ju … desto':'00 10 20', 'Adjektiv utan substantiv':'00 10', 'Konditionalis i dåtid':'00 10 20', 'Låta och få någon att':'00 10 20', 'Vars och vilket':'00 10' };
+const learnt = v => { const k = Object.keys(EX).filter(t => S.rdone[t] || S.miss[t]); if (k.length > 2) return k; const n = Math.min(LEVELS.indexOf(v), 3); return LEVELS.slice(isCourse(v) ? n : 0, n + 1).flatMap(x => COURSE[x]).slice(0, isCourse(v) ? 6 : 99); };
+const plainSv = s => s.replace(/\*\*/g, '');
+const senOk = s => /^[A-ZÅÄÖ].*[.!?]$/.test(s) && !/[→=(”–]/.test(s) && s.split(' ').length > 2;
+function pickNew(key, list, n) { // sentences you have not had for the longest time come first
+  const h = S.had[key] = S.had[key] || {}, l = shuffle(list).sort((x, y) => (S.miss[y.r] ? 1 : 0) - (S.miss[x.r] ? 1 : 0)).sort((x, y) => (h[x.k] || 0) - (h[y.k] || 0)).slice(0, n); l.forEach(q => { h[q.k] = (h[q.k] || 0) + 1; }); return l;
+}
+function transItems(v, n = 3) { const k = learnt(v); let l = GRAMMAR.filter(g => k.includes(g[2]) && g[2] !== 'Ordklasser').flatMap(g => g[6].map((e, i) => ({ k: g[2] + i, r: g[2], i, a: plainSv(e[0]) }))).filter(q => senOk(q.a)); return pickNew('trans', l, n); }
+function fixItems(v, n = 3) {
+  const k = learnt(v), all = k.filter(t => FIX[t]).flatMap(t => FIX[t].split(' ').map(c => { const q = EX[t][+c[0]]; return { k: t + c, r: t, s: q[0], a: q[1], bad: q[2][+c[1]] }; }));
+  return pickNew('fix', all, n);
+}
+const pracZ = (kind, v, n) => ({ kind, qs: kind === 'trans' ? transItems(v, n) : fixItems(v, n), i: 0, txt: '', shown: false, ok: false, sel: false, good: 0 });
+let P = null, pEnd = null;
+const pNorm = s => s.toLowerCase().replace(/[.,!?;:"“”’'()]/g, '').replace(/\s+/g, ' ').trim();
+const srcTr = q => gramL().find(g => g[2] === q.r)[6][q.i][1];
+function rPrac(a, z, top, end) {
+  P = z; pEnd = end; const q = z.qs[z.i]; if (!q) return end();
+  const cont = `<button class="btn wide" onclick="pNext()">Continue</button>`, inp = ph => `<input type="text" id="ptx" lang="sv" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="${ph}" placeholder="${ph}" value="${esc(z.txt)}" oninput="P.txt=this.value;save()" onkeydown="if(event.key==='Enter')pCheck()">`;
+  if (z.kind === 'trans') {
+    const al = z.shown && !z.ok ? align(q.a, z.txt) : null; let k = 0;
+    const show = z.shown ? q.a.split(' ').map(w => { const n = toks(w).length, h = !al || al.hit.slice(k, k + n).every(Boolean); k += n; return `<span class="${h ? '' : 'miss'}">${esc(w)}</span>`; }).join(' ') : '';
+    a.innerHTML = top + `<h2>Write it in Swedish</h2><p class="q" lang="${S.lang}">${esc(srcTr(q))}</p>` + (!z.shown
+      ? inp('In Swedish') + `<p class="muted" id="phint" style="min-height:22px;margin:8px 0">${z.hint ? 'It starts with: <b lang="sv">' + esc(q.a.split(' ').slice(0, z.hint).join(' ')) + ' …</b>' : ''}</p><button class="btn wide" onclick="pCheck()">Check</button><button class="chip" style="margin-top:12px" onclick="P.hint=Math.min((P.hint||0)+1,${q.a.split(' ').length - 1});keepY()">Give me a word</button>`
+      : `<div class="panel"><span class="muted">You wrote</span><div class="said" lang="sv">${esc(z.txt) || '–'}</div></div><div class="panel"><b>${z.ok ? 'Right!' : 'One way to say it'}</b><div class="said" lang="sv">${show}</div><div class="row" style="margin-top:12px"><button class="chip" style="background:var(--bg)" onclick="say(P.qs[P.i].a)">${ic('sound')}Listen</button>${z.ok ? '' : ruleBtn(q.r)}</div></div>` +
+        (z.ok ? cont : `<p class="muted">There can be other right ways to say it. Compare and decide yourself.</p><div class="grid"><button class="btn alt" onclick="pJudge(false)">Not quite</button><button class="btn" onclick="pJudge(true)">Mine works too</button></div>`));
+    return;
+  }
+  const [x, y] = q.s.split('_____'), put = z.shown ? q.a : q.bad, bits = [[x, 0], [put, 1], [y, 0]].flatMap(b => b[0].trim().split(/\s+/).filter(Boolean).map(w => [w, b[1]]));
+  // punctuation right after the gap belongs to the last word of the gap
+  for (let i = 1; i < bits.length; i++) if (/^[.,!?]+$/.test(bits[i][0]) || (bits[i - 1][1] && !bits[i][1] && /^[.,!?]/.test(bits[i][0]) && !/^\s/.test(y))) { bits[i - 1][0] += bits[i][0]; bits.splice(i, 1); break; }
+  const sen = bits.map(b => `<button class="tok" ${z.sel || z.shown ? 'disabled' : ''} style="${b[1] && z.shown ? 'border-color:var(--ok);color:var(--ok);font-weight:600' : b[1] && z.sel ? 'border-color:var(--bad);color:var(--bad)' : ''}" onclick="pTap(${b[1]})">${esc(b[0])}</button>`).join('');
+  a.innerHTML = top + `<h2>Fix the mistake</h2><p class="muted">${z.sel || z.shown ? '&nbsp;' : 'Something is wrong here. Tap it.'}</p><div class="row" lang="sv" style="margin-bottom:14px">${sen}</div>` +
+    (z.shown ? `<div class="panel"><b>${z.ok ? 'Right!' : 'Right answer: <span lang="sv">' + esc(q.a) + '</span>'}</b>${z.ok || !z.txt ? '' : `<div class="miss" lang="sv">${esc(z.txt)}</div>`}<div style="margin-top:10px">${ruleBtn(q.r)}</div></div>${cont}`
+      : z.sel ? `${z.off ? '<p>The mistake is the red part.</p>' : ''}<p style="margin-bottom:8px">What should it be instead of <b lang="sv">${esc(q.bad)}</b>?</p>${inp('Write it right')}<button class="btn wide" style="margin-top:12px" onclick="pCheck()">Check</button>` : '');
+  if (z.sel && !z.shown && $('ptx')) $('ptx').focus();
+}
+function pTap(hit) { P.sel = true; P.off = !hit; keepY(); }
+function pCheck() {
+  if (P.shown) return; const q = P.qs[P.i]; if (!pNorm(P.txt) && P.kind === 'fix') return; P.shown = true; P.ok = pNorm(P.txt) === pNorm(q.a);
+  if (P.ok || P.kind === 'fix') pCount(P.ok && !P.off); keepY();
+}
+function pCount(ok) { const q = P.qs[P.i]; if (ok) P.good++; tally(ok, q.r); mark(q.r, ok); if (S.ses && view === 'session') { S.ses.asked++; if (ok) S.ses.right++; } }
+function pJudge(ok) { pCount(ok); pNext(); }
+function pNext() { const z = P; z.i++; z.txt = ''; z.shown = z.ok = z.sel = z.off = false; z.hint = 0; save(); if (z.i >= z.qs.length) return pEnd(); render(); window.scrollTo(0, 0); }
+function startPrac(kind) { S.xtra = pracZ(kind, S.level, 6); save(); go('extra'); }
+function rExtra(a) {
+  const z = S.xtra; if (!z) return tab('me');
+  if (z.i >= z.qs.length) { a.innerHTML = `<div style="padding-top:40px"><h1>${z.good} of ${z.qs.length} right</h1><button class="btn wide" onclick="S.xtra=null;save();goBack()">Continue</button></div>`; return; }
+  rPrac(a, z, topBar(`<span class="muted">${z.i + 1} of ${z.qs.length}</span>`) + barHtml(z.i / z.qs.length), () => show('extra'));
+}
+/* ============ RAZGOVOR PO ULOGAMA ============ */
+// The app says A, you say B. Dialogues you have already heard come first.
+function pickRole(v) {
+  const lv = DLG.some(d => d.level === v) ? v : 'B2', l = DLG.filter(d => d.level === lv), h = l.filter(d => S.ddone[d.id]), from = h.length ? h : l;
+  return shuffle(from).sort((x, y) => (S.roled[x.id] || 0) - (S.roled[y.id] || 0))[0].id;
+}
+const heardAny = v => !isCourse(v) || DLG.some(d => d.level === v && S.ddone[d.id]);
+const roleOf = id => DLG.find(d => d.id === id);
+function roleTalk(id, i) { const t = newTalk('read', roleOf(id).lines.filter(l => l[0] === 'B').map(l => l[1]), i); t.role = id; t.hide = !!S.rhide; return t; }
+let roleSaid = '';
+function roleNow() { let b = -1; const L = roleOf(talk.role).lines, k = L.findIndex(l => l[0] === 'B' && ++b === talk.i); let p = k; while (p > 0 && L[p - 1][0] === 'A') p--; return { L, k, p }; }
+function roleHtml() {
+  const { L, k, p } = roleNow(), key = talk.role + ':' + talk.i;
+  if (roleSaid !== key) { roleSaid = key; setTimeout(() => { if (talk && talk.role && !talk.live) playLines(L.slice(p, k)); }, 150); }
+  return `<p class="muted" style="margin:14px 0 8px"><b lang="sv">${esc(roleOf(talk.role).title)}</b>. The app speaks first, then you answer.</p>${L.slice(Math.max(0, p - 1), k).map(l => `<div class="bub ${l[0] === 'B' ? 'me' : ''}" lang="sv">${esc(l[1])}</div>`).join('')}<div class="row" style="margin:10px 0 18px"><button class="chip" onclick="roleSaid='';render()">${ic('sound')}Hear it again</button><button class="chip" onclick="S.rhide=!S.rhide;talk.hide=S.rhide;keepY()">${talk.hide ? 'Show my line' : 'Hide my line'}</button></div>`;
+}
+function rRoleRead(a, top) { // no speech recognition in this browser: say it aloud and go on
+  const t = talk.items[talk.i]; a.innerHTML = top + `<h2>Your line</h2><p class="text" lang="sv" style="font-size:25px;line-height:1.5">${talk.hide ? esc(t.split(' ')[0]) + ' …' : esc(t)}</p><p class="muted">Say it aloud. This browser cannot check your speech.</p><button class="btn wide" onclick="nextTalk()">Continue</button>`;
+}
+function startRole() { const id = pickRole(S.level); S.roled[id] = (S.roled[id] || 0) + 1; save(); roleSaid = ''; talk = roleTalk(id, 0); const t = talk; go('talk'); talk = t; render(); }
+/* ============ MESEČNI PREGLED ============ */
+const mon = (o = 0) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + o); return todayKey(d).slice(0, 7); };
+const stat = () => (S.stat[mon()] = S.stat[mon()] || { a: 0, r: 0, t: 0, p: 0, w: 0, k: 0, m: {} });
+function tally(ok, r) { const x = stat(); x.a++; if (ok) x.r++; else if (r && EX[r]) x.m[r] = (x.m[r] || 0) + 1; }
+let monO = 0;
+const monName = k => new Date(k + '-15T12:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const monDays = k => Object.keys(S.day).filter(d => d.startsWith(k)).length;
+function rMonth(a) {
+  const k = mon(monO), x = S.stat[k] || { a: 0, r: 0, t: 0, p: 0, w: 0, k: 0, m: {} }, prev = monDays(mon(monO - 1)), d = monDays(k), hard = Object.entries(x.m).sort((p, q) => q[1] - p[1]).slice(0, 3);
+  const row = (i, n, t) => `<div class="item"><span class="dot">${ic(i)}</span><span><b>${n}</b><span class="muted">${t}</span></span><span></span></div>`; S.seenMon = mon(); save();
+  a.innerHTML = topBar() + `<h2>${monName(k)}</h2><div class="row" style="margin:12px 0"><button class="chip" ${mon(monO - 1) < S.statFrom.slice(0, 7) && !prev ? 'disabled style="opacity:.45"' : ''} onclick="monO--;render()">Month before</button>${monO ? '<button class="chip" onclick="monO++;render()">Next month</button>' : ''}</div>
+    ${row('home', d + (d === 1 ? ' day' : ' days') + ' of practice', prev ? prev + ' the month before' : 'Days with a finished exercise')}${row('both', x.t + (x.t === 1 ? ' text' : ' texts') + ' finished', x.p + (x.p === 1 ? ' book page' : ' book pages') + ' read')}${row('star', x.k + (x.k === 1 ? ' word' : ' words') + ' learned', x.w + (x.w === 1 ? ' new word' : ' new words') + ' saved')}${row('check', x.a ? pct(x.r / x.a) + '% right' : 'No answers yet', x.r + ' of ' + x.a + ' answers')}
+    ${hard.length ? `<h3>Most mistakes</h3><p class="muted">These rules are worth another look.</p>${hard.map(([t, n]) => rowBtn('grammar', '<span lang="sv">' + esc(t) + '</span>', n + (n === 1 ? ' mistake' : ' mistakes'), `openRule('${esc(t)}')`)).join('')}` : ''}
+    ${S.statFrom.startsWith(k) ? `<p class="muted" style="margin-top:12px">Texts, pages, words and answers are counted from ${new Date(S.statFrom + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.</p>` : ''}<p class="muted">A word counts as learned when you have known it three times in a row.</p>`;
+}
+const monNote = () => new Date().getDate() <= 7 && S.seenMon !== mon() && monDays(mon(-1)) ? `<button class="item" style="margin-bottom:14px" onclick="monO=-1;go('month')"><span class="dot">${ic('cap')}</span><span><b>Your ${monName(mon(-1)).split(' ')[0]}</b><span class="muted">See how the month went</span></span><span></span></button>` : '';
 /* ============ KRATKI TEKSTOVI (iz taba Danas) ============ */
-function rTexts(a) { a.innerHTML = topBar() + `<h2>Choose a text</h2><p class="muted">${doneToday() ? 'You have done today\'s exercise, so this one is extra.' : 'It replaces the text in today\'s exercise.'}</p>` + textsHtml(); }
+function rTexts(a) { a.innerHTML = topBar() + `<h2>Choose a text</h2><p class="muted">${doneToday() ? 'You have done today\'s exercise, so this one is extra.' : 'It replaces the text in today\'s exercise.'}</p>` + startedHtml() + textsHtml(); }
 function textsHtml() {
-  const all = LESSONS.filter(l => l.level === lLevel), list = all.filter(l => !S.ldone[l.id] && (lFilter === 'all' || l.genre === lFilter)), n = all.filter(l => S.ldone[l.id]).length;
+  const all = LESSONS.filter(l => l.level === lLevel), list = all.filter(l => !S.ldone[l.id] && !started().some(s => s.id === l.id) && (lFilter === 'all' || l.genre === lFilter)), n = all.filter(l => S.ldone[l.id]).length;
   return `${seg(LEVELS.map(v => [v, v]), lLevel, v => `lLevel='${v}';render()`)}<div class="filters" style="margin-top:12px"><button class="chip ${lFilter === 'all' ? 'on' : ''}" onclick="setF('all')">All</button>${Object.keys(LG).map(g => `<button class="chip ${lFilter === g ? 'on' : ''}" onclick="setF('${g}')">${ic(g)}${EN(g)}</button>`).join('')}</div>
     ${list.map(l => rowBtn(l.genre, `<span lang="sv">${esc(l.title)}</span>`, EN(l.genre) + ', ' + l.text.split(' ').length + ' words', `startText('${l.id}')`)).join('') || `<div class="panel">${n === all.length ? 'You have read all ' + lLevel + ' texts.' : 'No new texts in this genre.'}</div>`}<p class="muted">${n} of ${all.length} ${lLevel} texts finished</p>`;
 }
 function setF(f) { const x = document.querySelector('.filters').scrollLeft; lFilter = f; render(); document.querySelector('.filters').scrollLeft = x; }
-function startText(id) { if (S.ses && !S.ses.over && S.ses.id !== id && S.ses.step > 0 && !confirm('You have an exercise in progress. Start this text instead?')) return; startDay(S.ses && S.ses.id === id && !S.ses.over ? undefined : id); }
+function startText(id) { startDay(S.ses && S.ses.id === id && !S.ses.over ? undefined : id); }
+function startedHtml() {
+  const L = started(); return L.length ? `<h3 style="margin-top:14px">You are reading</h3>${L.map(s => { const t = lesson(s.id) || S.paused[s.id].t; return rowBtn(t.genre, `<span lang="sv">${esc(t.title)}</span>`, `<strong>In progress, step ${s.step + 1} of ${s.steps.length}</strong><br>${STEP[s.steps[s.step]]}, ${s.level}${barHtml(s.step / s.steps.length)}`, `startText('${s.id}')`); }).join('')}<h3>New texts</h3>` : '';
+}
 /* ============ JA ============ */
 function rMe(a) {
   const v = S.level, k = course(v), l = S.last;
   a.innerHTML = `<h2>Me</h2><button class="panel" style="display:block;width:100%;text-align:left;border:0;margin-top:12px" onclick="go('pick')">${stairs()}<span class="between"><b>${levelName(v)}</b><span class="muted">Change level</span></span><span class="muted">${S.passed[v] ? 'Finished in the app' : k.d + ' of ' + k.total + ' days'}</span></button>
     <h3>Your learning</h3>${rowBtn('star', 'My words', S.saved.length + ' saved', "go('words')")}${rowBtn('grammar', 'Grammar', 'All rules, with examples', "go('grammar')")}${l && l.bad.length ? rowBtn('cap', 'Last exam', l.level + ', ' + l.score + ' of ' + l.n + ' right. See mistakes', "go('review')") : ''}
+    ${rowBtn('home', 'Your month', monDays(mon()) + (monDays(mon()) === 1 ? ' day' : ' days') + ' of practice so far', "monO=0;go('month')")}
     <h3>Extra reading</h3>${rowBtn('both', 'Choose a text', 'Short texts by level and topic', "lLevel=S.level;go('texts')")}${v === 'A1' ? '' : rowBtn('out', 'Read the news', 'In easy Swedish, on 8 Sidor', "startNews()")}
-    <h3>Extra speaking</h3>${rowBtn('pen', 'Tell a story', 'Talk about a topic or your own photo', "startTell()")}${rowBtn('mic', 'Answer by voice', 'Short answers to questions', "startTalk('answer')")}${rowBtn('sound', 'Read aloud', 'Check your pronunciation', "startTalk('read')")}${S.recs.length ? rowBtn('sound', 'My recordings', S.recs.length + ' saved', "go('recs')") : ''}
+    <h3>Extra writing</h3>${rowBtn('grammar', 'Translate sentences', 'Write them in Swedish yourself', "startPrac('trans')")}${rowBtn('check', 'Fix the mistake', 'Find it, then write it right', "startPrac('fix')")}
+    <h3>Extra speaking</h3>${rowBtn('pen', 'Tell a story', 'Talk about a topic or your own photo', "startTell()")}${rowBtn('me', 'Talk in a role', 'The app speaks, you answer', "startRole()")}${rowBtn('mic', 'Answer by voice', 'Short answers to questions', "startTalk('answer')")}${rowBtn('sound', 'Read aloud', 'Check your pronunciation', "startTalk('read')")}${S.recs.length ? rowBtn('sound', 'My recordings', S.recs.length + ' saved', "go('recs')") : ''}
     <h3>The app</h3>${rowBtn('quiz', 'How the app works', 'A short guide', "go('guide')")}${rowBtn('bell', 'Reminders', remOn() ? 'On: ' + [S.rem.ex && 'daily exercise', S.rem.book && 'book'].filter(Boolean).join(' and ') : 'Off', "go('remind')")}${rowBtn('gear', 'Settings and backup', 'Language, days per week, save a copy', "go('settings')")}`;
 }
 let bakMsg = '';
@@ -2142,7 +2257,7 @@ async function restore(f) {
   if (!f) return; let j = null; try { j = JSON.parse(await f.text()); } catch (e) {}
   if (!j || j.app !== 'svenska' || !j.data || !LEVELS.includes(j.data.level)) { bakMsg = 'This file is not a copy from this app.'; return keepY(); }
   if (!confirm('Replace the progress on this device with the copy from ' + j.date + '?')) return;
-  const keepR = S.rem, recs = S.recs, have = S.books, here = S.bookId; S = Object.assign({}, defaults, j.data); S.books = have; S.rem = Object.assign({}, S.rem, { ex: keepR.ex, book: keepR.book }); S.recs = recs; S.bookId = here && here in S.pos ? here : null; S.lgenres = []; lLevel = S.level; save();
+  const keepR = S.rem, recs = S.recs, have = S.books, here = S.bookId; S = Object.assign({}, defaults, j.data); S.books = have; S.rem = Object.assign({}, S.rem, { ex: keepR.ex, book: keepR.book }); S.recs = recs; S.bookId = here && here in S.pos ? here : null; if (S.lang === 'hr') S.lang = 'sr'; S.lgenres = []; S.statFrom = S.statFrom || todayKey();  lLevel = S.level; save();
   bakMsg = 'Your progress from ' + esc(j.date) + ' is back. Books have to be downloaded again, but your place in them is kept.'; keepY();
 }
 function wipe() { if (!confirm('Delete all progress, words and downloaded books?')) return; localStorage.removeItem('svenska_v3'); localStorage.removeItem(KEY); indexedDB.deleteDatabase('svenska_books'); location.reload(); }
