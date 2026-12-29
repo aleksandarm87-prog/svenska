@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E7E6DE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
 <title>Lär dig svenska</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
@@ -92,7 +94,7 @@
   .steps { margin:0; padding-left:22px; font-size:17px; } .steps li { padding:5px 0; } .steps small { display:block; font-size:14px; opacity:.85; margin:0; } .steps .ok { opacity:.55; text-decoration:line-through; } .steps .now { font-weight:700; }
   nav button { position:relative; } .badge { position:absolute; top:2px; left:calc(50% + 10px); min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#C62F22; color:#fff; font:700 12px/20px var(--ui); text-align:center; }
   .sheet .q { margin:0 0 4px; } .num { display:grid; grid-template-columns:58px 1fr 58px; gap:10px; margin:14px 0; } .num button { border:0; border-radius:16px; background:#3A4641; color:#fff; font-size:28px; min-height:58px; } .num input { font:700 30px var(--ui); text-align:center; width:100%; min-width:0; border:0; border-radius:16px; background:#fff; color:var(--ink); } .sheet .seg { background:#3A4641; } .sheet .seg button.on { background:var(--rape); color:var(--ink); } #popup .btn.txt { background:none; color:#fff; text-decoration:underline; min-height:44px; }
-  .notice:empty { display:none; } #splash { position:fixed; inset:0; z-index:20; background:var(--bg); display:flex; flex-direction:column; padding:20px 20px calc(24px + env(safe-area-inset-bottom)); animation:splash .4s ease-out 1.6s forwards; } #splash .flag { flex:1; min-height:120px; border-radius:30px; background:linear-gradient(90deg,transparent 30%,#EBC04B 30% 45%,transparent 45%),linear-gradient(#2E5A78 40%,#EBC04B 40% 60%,#2E5A78 60%); margin-bottom:26px; } @keyframes splash { to { opacity:0; visibility:hidden; } } @media (prefers-reduced-motion:reduce) { #splash { animation-duration:.01s; } } .gd { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:14px 0; } .gd + .gd { border-top:1px solid var(--bg); } .gd b { font-size:17px; } .gd p { margin:4px 0 0; } .gd ul { margin:8px 0 0; padding-left:20px; } .gd li { margin-bottom:5px; } .more { font-weight:600; background:var(--bg); padding:8px 14px; border-radius:12px; } details[open] .more { display:none; } .wk { display:flex; gap:6px; margin:10px 0 4px; } .wk span { flex:1; text-align:center; font-size:13px; font-weight:600; padding:7px 0; border-radius:10px; background:var(--paper); color:var(--soft); } .wk .on { background:var(--spruce); color:#fff; } .wk .td { box-shadow:inset 0 0 0 2px var(--ink); } .think { margin:0 0 14px; padding-left:20px; color:var(--soft); } .big { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:4px 0; } .shot { width:100%; max-height:260px; object-fit:cover; border-radius:18px; display:block; margin-bottom:12px; } .phr { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } audio { width:100%; margin:10px 0; }
+  .notice:empty { display:none; } #splash { position:fixed; inset:0; z-index:20; background:var(--bg); display:flex; flex-direction:column; padding:20px 20px calc(24px + env(safe-area-inset-bottom)); animation:splash .4s ease-out 1.6s forwards; } #splash .flag { flex:1; min-height:120px; border-radius:30px; background:linear-gradient(90deg,transparent 30%,#EBC04B 30% 45%,transparent 45%),linear-gradient(#2E5A78 40%,#EBC04B 40% 60%,#2E5A78 60%); margin-bottom:26px; } @keyframes splash { to { opacity:0; visibility:hidden; } } @media (prefers-reduced-motion:reduce) { #splash { animation-duration:.01s; } } .sw { width:52px; height:30px; border-radius:15px; background:#C4C5B8; position:relative; transition:background .15s; } .sw::after { content:''; position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:left .15s; } .sw.on { background:var(--spruce); } .sw.on::after { left:25px; } .gd { display:grid; grid-template-columns:44px 1fr; gap:12px; padding:14px 0; } .gd + .gd { border-top:1px solid var(--bg); } .gd b { font-size:17px; } .gd p { margin:4px 0 0; } .gd ul { margin:8px 0 0; padding-left:20px; } .gd li { margin-bottom:5px; } .more { font-weight:600; background:var(--bg); padding:8px 14px; border-radius:12px; } details[open] .more { display:none; } .wk { display:flex; gap:6px; margin:10px 0 4px; } .wk span { flex:1; text-align:center; font-size:13px; font-weight:600; padding:7px 0; border-radius:10px; background:var(--paper); color:var(--soft); } .wk .on { background:var(--spruce); color:#fff; } .wk .td { box-shadow:inset 0 0 0 2px var(--ink); } .think { margin:0 0 14px; padding-left:20px; color:var(--soft); } .big { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:4px 0; } .shot { width:100%; max-height:260px; object-fit:cover; border-radius:18px; display:block; margin-bottom:12px; } .phr { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } audio { width:100%; margin:10px 0; }
   .tok { border:0; border-radius:12px; background:#fff; padding:8px 14px; margin:3px; min-height:46px; font-family:var(--read); font-size:19px; color:var(--ink); box-shadow:0 0 0 1px var(--line); }
   h1, h2, .item b { overflow-wrap:anywhere; }
   .hit { color:var(--ok); } .miss { color:var(--bad); text-decoration:underline; text-decoration-thickness:2px; }
@@ -777,7 +779,7 @@ BUILTIN.push(...[{"id": "esmall", "lv": "A1", "title": "Tio små berättelser", 
 /* ============ STATE ============ */
 const KEY = 'svenska_v4';
 const defaults = { onboarded:false, lang:'sr', level:'A1', prog:{}, day:null, passed:{}, exam:null, examTry:{}, examN:{}, examSeen:{}, last:null,
-  ses:null, rdone:{}, ddone:{}, miss:{}, words:{}, saved:[], wiki:null, lgenres:[], bookId:null, books:[], pos:{}, far:{}, bgoal:0, wk:null, wdone:{}, btest:null, ext:{}, out:null, unit:'page', at:{}, tells:[], big:{}, wgoal:5, tdone:{}, recs:[], ldone:{}, cache:{} };
+  ses:null, rdone:{}, ddone:{}, miss:{}, words:{}, saved:[], wiki:null, lgenres:[], bookId:null, books:[], pos:{}, far:{}, bgoal:0, wk:null, wdone:{}, btest:null, ext:{}, out:null, unit:'page', at:{}, tells:[], big:{}, wgoal:5, rem:{ ex:false, book:false, at:'19:00' }, tdone:{}, recs:[], ldone:{}, cache:{} };
 let S;
 try {
   const v4 = localStorage.getItem(KEY), v3 = localStorage.getItem('svenska_v3');
@@ -786,7 +788,7 @@ try {
 } catch (e) { S = Object.assign({}, defaults); }
 if (!S.day) { S.day = {}; Object.values(S.prog).forEach(p => Object.assign(S.day, p.days)); } // days from the earlier version
 S.exam = null; if (S.last && !S.last.parts) S.last = null; // the short test was replaced by the big one
-if (S.lgenres.length === Object.keys(LG).length) S.lgenres = [];
+S.lgenres = []; // genres are no longer chosen: the exercise takes them in turn
 const noPages = (k, v) => k === 'pages' && Array.isArray(v) ? undefined : v;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S, noPages)); return true; } catch (e) { return false; } };
 
@@ -794,7 +796,7 @@ let view = S.onboarded ? 'today' : 'pick', talk = null, lFilter = 'all', lLevel 
 
 /* ============ IKONER ============ */
 const IC = {
- pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', me:'M12 4a4 4 0 110 8 4 4 0 010-8zM4 20c1-4 4-6 8-6s7 2 8 6',
+ pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', bell:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21.5h4', me:'M12 4a4 4 0 110 8 4 4 0 010-8zM4 20c1-4 4-6 8-6s7 2 8 6',
  home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z', lessons:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4', books:'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14',
  quiz:'M4 5h16v11H11l-5 4v-4H4zM10 9a2 2 0 114 0c0 1.300-2 1.500-2 2.500M12 13.500v.1', grammar:'M4 19L9 5l5 14M5.700 14.500h6.600M17 9v10M17 14a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0', gear:'M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 104 0 2 2 0 10-4 0M7 17a2 2 0 104 0 2 2 0 10-4 0',
  star:'M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.700L12 16.700l-5.100 2.800L8 13.800 3.800 9.900l5.700-.7z', mic:'M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v4', out:'M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9', back:'M15 5l-7 7 7 7', check:'M5 12.500l4.500 4.500L19 7.500', x:'M6 6l12 12M18 6L6 18',
@@ -896,7 +898,7 @@ function renderNav() {
 }
 function render() {
   renderNav();
-  ({ pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
+  ({ pick:rPick, today:rToday, session:rSession, exam:rExam, story:rStory, books:rBooks, texts:rTexts, bookread:rBookRead, bookinfo:rBookInfo, me:rMe, remind:rRemind, guide:rGuide, words:rWords, tell:rTellPage, recs:rRecs, grammar:rGrammar, rule:rRule, settings:rSettings, talk:rTalkPage, review:rReview }[view])($('app'));
 }
 const topBar = right => `<div class="between" style="margin-bottom:14px"><button class="icon" aria-label="Back" onclick="goBack()">${ic('back')}</button>${right || ''}</div>`;
 const barHtml = x => `<div class="bar"><i style="width:${pct(x)}%"></i></div>`;
@@ -913,7 +915,7 @@ const GUIDE = [
   ['cap', 'From one level to the next', `Every 10th day has a small test with 10 questions. You can't fail it. After 40 days in A1, and more in higher levels, you take an exam in reading, grammar, listening and speaking.`, ['You pass with 80% in total and at least 60% in each graded part.', 'If you miss a part, you practise 3 more days and repeat only that part.']],
   ['quiz', 'If you miss a day', 'Nothing is lost. The goal is 5 days a week, and you can change it. After a longer break you start with a review.', []],
   ['books', 'Books: when you feel like it', 'Short stories for A1 to B1 and free Swedish classics to read in the app, and links to newer ones. You can set a number of pages per week. Books do not affect your level.', []],
-  ['me', 'Me: extra practice', 'Everything you can do besides the daily exercise.', ['Choose a text yourself or read the news.', 'Tell a story, answer by voice or read aloud.', 'Look up your words and all grammar rules.', 'Save a copy of your progress. It is only on this device.']],
+  ['me', 'Me: extra practice', 'Everything you can do besides the daily exercise.', ['Choose a text yourself or read the news.', 'Tell a story, answer by voice or read aloud.', 'Look up your words and all grammar rules.', 'Turn on reminders for the exercise or for reading.', 'Save a copy of your progress. It is only on this device.']],
   ['grammar', 'What you can learn', 'A1 to B2 is a course with grammar explained in Serbian. C1 and C2 are reading and conversation without a grammar course.', []]
 ];
 const guideHtml = () => GUIDE.map(g => `<div class="gd"><span class="dot">${ic(g[0])}</span><div><b>${g[1]}</b><p>${g[2]}</p>${g[3].length ? `<ul>${g[3].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div></div>`).join('');
@@ -1821,7 +1823,7 @@ function rBookRead(a) {
   a.innerHTML = topBar(`<span class="muted">Page ${i + 1} of ${b.pages.length}</span>`) + `<h2 lang="sv">${esc(b.title)}</h2><p class="muted">Tap a word to translate it.${S.bgoal ? ` ${goalLeft() ? goalLeft() + ' pages left this week.' : ''}` : ''}</p><div id="text" class="text" lang="sv">${wordsHtml(b.pages[i])}</div>
     <div style="display:flex;gap:10px;margin-bottom:14px"><button class="btn alt" onclick="turn(-1)" ${i ? '' : 'disabled'}>Previous</button><button class="btn" style="flex:1" onclick="turn(1)">${i === b.pages.length - 1 ? 'Finish book' : 'Next page'}</button></div>${chap}${card}${b.by ? `<p class="muted" style="font-size:14px">Text: ${esc(b.author)}. Swedish: ${esc(b.by)}. From <a href="https://github.com/global-asp/global-asp" target="_blank" rel="noopener">Global Storybooks</a>, <a href="https://creativecommons.org/licenses/${b.lic === 'CC-BY' ? 'by' : 'by-nc'}/4.0/" target="_blank" rel="noopener">${b.lic} 4.0</a>. Shown without pictures, with pages joined and small corrections.</p>` : ''}`; hookWords();
 }
-function turn(d) { const id = S.bookId, i = S.pos[id] || 0; if (d > 0) countPage(id, i); S.pos[id] = Math.max(0, i + d); save(); show('bookread'); }
+function turn(d) { const id = S.bookId, i = S.pos[id] || 0; if (d > 0) countPage(id, i); S.pos[id] = Math.max(0, i + d); S.at[id] = Date.now(); save(); show('bookread'); }
 /* ============ GOVOR ============ */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
@@ -2019,6 +2021,69 @@ function rRecs(a) {
 async function playRec(i) { try { const b = await idb('readonly', s => s.get(S.recs[i].id)); if (b) new Audio(URL.createObjectURL(b)).play(); else alert('This recording is no longer on this device.'); } catch (e) {} }
 async function dropRec(i) { const r = S.recs.splice(i, 1)[0]; save(); try { await idb('readwrite', s => s.delete(r.id)); } catch (e) {} keepY(); }
 
+/* ============ PODSETNICI ============ */
+// The page cannot run while it is closed. sw.js is woken by the phone and reads this small note to decide if a reminder is needed.
+const webApp = isSecureContext && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
+const installed = () => matchMedia('(display-mode: standalone)').matches;
+let remMsg = '', remAsk = null, swReg = null, remSync = '';
+const remOn = () => S.rem.ex || S.rem.book;
+async function remNote() {
+  if (!webApp || !window.caches) return;
+  try {
+    const b = book(S.bookId), t = Math.max(0, ...Object.values(S.at), ...Object.values(S.ext).map(e => e.t || 0));
+    const c = await caches.open('svenska-note');
+    await c.put('note', new Response(JSON.stringify({ ex: S.rem.ex, book: S.rem.book, done: Object.keys(S.day).sort().pop() || '', read: t ? todayKey(new Date(t)) : '', title: b && (S.pos[b.id] || 0) < pagesN(b) ? b.title : '', goalWeek: S.bgoal && !goalLeft() ? monday() : '' })));
+  } catch (e) {}
+}
+async function remSetup() { // asks the phone to wake sw.js now and then, or stops it
+  if (!swReg || !swReg.periodicSync) { remSync = 'none'; return; }
+  try {
+    if (!remOn()) { await swReg.periodicSync.unregister('remind'); remSync = ''; return; }
+    await swReg.periodicSync.register('remind', { minInterval: 12 * 36e5 }); remSync = 'ok';
+  } catch (e) { remSync = 'no'; }
+}
+async function remToggle(k) {
+  remMsg = '';
+  if (!S.rem[k]) {
+    if (!webApp || !window.Notification) { remMsg = 'Reminders work only when you open the app from its web link in Chrome.'; return keepY(); }
+    if (!swReg) { remMsg = 'The file sw.js is missing on GitHub, or the app has not finished loading. Upload it, then open the app again.'; return keepY(); }
+    const p = await Notification.requestPermission();
+    if (p !== 'granted') { remMsg = 'Notifications are blocked. Allow them for this app in the phone settings: Apps, then Chrome or this app, then Notifications.'; return keepY(); }
+  }
+  S.rem[k] = !S.rem[k]; save(); await remNote(); await remSetup(); keepY();
+}
+async function remTest() {
+  try { await swReg.showNotification('Dags för svenska!', { body: 'This is how a reminder looks.', icon: 'icon-192.png', tag: 'test' }); remMsg = 'Sent. If you do not see it, check the notification settings on your phone.'; }
+  catch (e) { remMsg = 'It could not be sent. Turn on a reminder first.'; } keepY();
+}
+async function remInstall() { const q = remAsk; if (!q) return; remAsk = null; q.prompt(); await q.userChoice; if (view === 'remind') keepY(); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); remAsk = e; if (view === 'remind') keepY(); });
+window.addEventListener('appinstalled', () => { remAsk = null; if (view === 'remind') keepY(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) remNote(); });
+// exact time: a repeating event in the phone's calendar
+function remCal(k) {
+  const t = S.rem.at || '19:00', d = new Date(), z = n => String(n).padStart(2, '0'), [h, m] = t.split(':').map(Number); d.setHours(h, m, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1);
+  const f = x => `${x.getFullYear()}${z(x.getMonth() + 1)}${z(x.getDate())}T${z(x.getHours())}${z(x.getMinutes())}00`, e = new Date(+d + 15 * 6e4);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(k === 'ex' ? 'Svenska: dagens övning' : 'Svenska: läs i boken') + '&dates=' + f(d) + '/' + f(e) + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + (webApp ? '&details=' + encodeURIComponent(location.origin + location.pathname) : '');
+}
+function rRemind(a) {
+  const sw = (k, t, s) => `<button class="item" role="switch" aria-checked="${!!S.rem[k]}" onclick="remToggle('${k}')"><span class="dot">${ic(k === 'ex' ? 'home' : 'books')}</span><span><b>${t}</b><span class="muted">${s}</span></span><span class="sw ${S.rem[k] ? 'on' : ''}"></span></button>`;
+  a.innerHTML = topBar() + `<h2>Reminders</h2><p class="muted">You choose. Both are off until you turn them on.</p>${remMsg ? `<div class="notice" role="status">${remMsg}</div>` : ''}
+    ${sw('ex', 'Daily exercise', "Only if you haven't done it that day")}${sw('book', 'Reading a book', "Only if you haven't read that day")}
+    ${webApp && !installed() ? `<div class="panel"><b>Install the app first</b><p style="margin:6px 0 12px">Reminders come only when the app is installed on your phone.</p>${remAsk ? '<button class="btn wide" onclick="remInstall()">Install the app</button>' : '<p class="muted" style="margin:0">In Chrome, tap the three dots, then Add to home screen, then Install. Open the app from its new icon and turn the reminders on there.</p>'}</div>` : ''}
+    ${remOn() && installed() && remSync && remSync !== 'ok' ? '<div class="notice">This phone does not allow reminders from the app yet. Use the app for a few days and look here again, or use the calendar below.</div>' : ''}
+    ${remOn() ? '<button class="btn wide alt" onclick="remTest()">Send a test notification</button>' : ''}
+    <p class="muted" style="margin-top:12px">The phone decides the hour, between 8 and 22. It can skip a day, for example without internet.</p>
+    <h3>At an exact time</h3><p>For a reminder every day at the same minute, use your phone's calendar.</p><label style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><b>Time</b><input type="time" value="${S.rem.at || '19:00'}" onchange="S.rem.at=this.value||'19:00';keepY()"></label>
+    <div class="grid"><a class="btn alt" style="text-decoration:none" href="${remCal('ex')}" target="_blank" rel="noopener">Exercise</a><a class="btn alt" style="text-decoration:none" href="${remCal('book')}" target="_blank" rel="noopener">Book</a></div>
+    <p class="muted" style="margin-top:10px">Google Calendar opens. Check that it repeats daily and has a notification at the start, then tap Save. This one comes even if you are done for the day. You turn it off in the calendar.</p>`;
+}
+async function remStart() {
+  if (!webApp) return;
+  try { await navigator.serviceWorker.register('sw.js'); swReg = await navigator.serviceWorker.ready; } catch (e) { return; }
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.go && S.onboarded && !['session', 'exam', 'story'].includes(view)) tab(e.data.go); });
+  await remNote(); await remSetup(); if (view === 'remind') keepY();
+}
 /* ============ KRATKI TEKSTOVI (iz taba Danas) ============ */
 function rTexts(a) { a.innerHTML = topBar() + `<h2>Choose a text</h2><p class="muted">${doneToday() ? 'You have done today\'s exercise, so this one is extra.' : 'It replaces the text in today\'s exercise.'}</p>` + textsHtml(); }
 function textsHtml() {
@@ -2035,14 +2100,12 @@ function rMe(a) {
     <h3>Your learning</h3>${rowBtn('star', 'My words', S.saved.length + ' saved', "go('words')")}${rowBtn('grammar', 'Grammar', 'All rules, with examples', "go('grammar')")}${l && l.bad.length ? rowBtn('cap', 'Last exam', l.level + ', ' + l.score + ' of ' + l.n + ' right. See mistakes', "go('review')") : ''}
     <h3>Extra reading</h3>${rowBtn('both', 'Choose a text', 'Short texts by level and topic', "lLevel=S.level;go('texts')")}${v === 'A1' ? '' : rowBtn('out', 'Read the news', 'In easy Swedish, on 8 Sidor', "startNews()")}
     <h3>Extra speaking</h3>${rowBtn('pen', 'Tell a story', 'Talk about a topic or your own photo', "startTell()")}${rowBtn('mic', 'Answer by voice', 'Short answers to questions', "startTalk('answer')")}${rowBtn('sound', 'Read aloud', 'Check your pronunciation', "startTalk('read')")}${S.recs.length ? rowBtn('sound', 'My recordings', S.recs.length + ' saved', "go('recs')") : ''}
-    <h3>The app</h3>${rowBtn('quiz', 'How the app works', 'A short guide', "go('guide')")}${rowBtn('gear', 'Settings and backup', 'Genres, language, save a copy', "go('settings')")}`;
+    <h3>The app</h3>${rowBtn('quiz', 'How the app works', 'A short guide', "go('guide')")}${rowBtn('bell', 'Reminders', remOn() ? 'On: ' + [S.rem.ex && 'daily exercise', S.rem.book && 'book'].filter(Boolean).join(' and ') : 'Off', "go('remind')")}${rowBtn('gear', 'Settings and backup', 'Language, days per week, save a copy', "go('settings')")}`;
 }
-function toggleG(g) { const i = S.lgenres.indexOf(g); if (i >= 0) S.lgenres.splice(i, 1); else S.lgenres.push(g); keepY(); }
 let bakMsg = '';
 function rSettings(a) {
   a.innerHTML = topBar() + `<h2>Settings and backup</h2><h3>Translate words to</h3>${seg([['sr','Srpski'],['hr','Hrvatski'],['en','English']], S.lang, l => `S.lang='${l}';keepY()`)}
     <h3>Practice days per week</h3>${seg([3,4,5,6,7].map(n => [n, n]), S.wgoal, n => `S.wgoal=${n};keepY()`)}
-    <h3>Genres you like</h3><p class="muted">These texts come first. Choose none to get all.</p><div class="grid">${Object.keys(LG).map(g => `<button class="pick ${S.lgenres.includes(g) ? 'on' : ''}" aria-pressed="${S.lgenres.includes(g)}" onclick="toggleG('${g}')">${ic(g)}<span>${EN(g)}</span></button>`).join('')}</div>
     <h3>Backup</h3><p class="muted">Your progress is only on this device. Save a copy now and then, and open it here if you change phone or clear Chrome.</p>${bakMsg ? `<div class="notice" role="status">${bakMsg}</div>` : ''}
     <button class="btn wide" onclick="backup()">Save a copy</button><button class="btn wide alt" style="margin-top:10px" onclick="$('bak').click()">Open a copy</button><input type="file" id="bak" accept=".json,application/json" hidden onchange="restore(this.files[0])">
     <button class="btn wide alt" style="margin-top:32px;border-color:var(--bad);color:var(--bad)" onclick="wipe()">Delete all progress</button>`;
@@ -2056,12 +2119,13 @@ async function restore(f) {
   if (!f) return; let j = null; try { j = JSON.parse(await f.text()); } catch (e) {}
   if (!j || j.app !== 'svenska' || !j.data || !LEVELS.includes(j.data.level)) { bakMsg = 'This file is not a copy from this app.'; return keepY(); }
   if (!confirm('Replace the progress on this device with the copy from ' + j.date + '?')) return;
-  const recs = S.recs, have = S.books, here = S.bookId; S = Object.assign({}, defaults, j.data); S.books = have; S.recs = recs; S.bookId = here && here in S.pos ? here : null; lLevel = S.level; save();
+  const keepR = S.rem, recs = S.recs, have = S.books, here = S.bookId; S = Object.assign({}, defaults, j.data); S.books = have; S.rem = Object.assign({}, S.rem, { ex: keepR.ex, book: keepR.book }); S.recs = recs; S.bookId = here && here in S.pos ? here : null; S.lgenres = []; lLevel = S.level; save();
   bakMsg = 'Your progress from ' + esc(j.date) + ' is back. Books have to be downloaded again, but your place in them is kept.'; keepY();
 }
 function wipe() { if (!confirm('Delete all progress, words and downloaded books?')) return; localStorage.removeItem('svenska_v3'); localStorage.removeItem(KEY); indexedDB.deleteDatabase('svenska_books'); location.reload(); }
 
-loadTexts().then(() => { hist('replaceState', 0); try { navigator.storage.persist(); } catch (e) {} render(); askBack(); });
+loadTexts().then(() => { hist('replaceState', 0); try { navigator.storage.persist(); } catch (e) {} render(); askBack(); remStart();
+  const g = new URLSearchParams(location.search).get('go'); if (g) { window.history.replaceState(window.history.state, '', location.pathname); if (S.onboarded && g === 'books') tab('books'); } });
 </script>
 </body>
 </html>
