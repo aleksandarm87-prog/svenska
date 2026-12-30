@@ -24,9 +24,14 @@ Open the link in Chrome on Android, tap the three dots, then **Add to home scree
 
 Your progress is saved only on your own device. You can save a copy under **Me → Settings and backup**. Words you translate are sent to a translation service (MyMemory or Google), and spoken answers are recognised by your browser's or phone's speech service.
 
-## Sources
+## Sources and copyright
 
-- Short stories: [Global Storybooks](https://github.com/global-asp/global-asp), CC BY 4.0 and CC BY-NC 4.0. Authors and translators are named under each story. They are shown without pictures, with pages joined and small corrections.
-- Classic books: Project Gutenberg.
-- Extra texts from level B1: Swedish Wikipedia, CC BY-SA.
-- Newer books are only links to the page of each title.
+All sources are free to use in a free, non-commercial app like this one, under the terms below. No text from newer copyrighted books is included.
+
+- **Lessons, exercises, dialogues and grammar** were written for this app.
+- **Short stories:** [Global Storybooks](https://github.com/global-asp/global-asp), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Authors, translators and the licence are named under each story. They are shown without pictures, with pages joined and small corrections.
+- **Classic books:** [Project Gutenberg](https://www.gutenberg.org/). These are old works whose copyright has expired, chosen to the best of our knowledge. The rules differ between countries, so check your own if you live outside Sweden.
+- **Extra texts from level B1:** [Swedish Wikipedia](https://sv.wikipedia.org/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **Newer books and news** are only links to the publisher's or library's own page.
+
+Do you own the rights to something here and think it should not be included? Open an issue on this page and it will be removed.
