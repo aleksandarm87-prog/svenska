@@ -1,29 +1,32 @@
 # Lär dig svenska
 
+A free app for learning Swedish, one short exercise a day.
+
+**Open the app:** https://aleksandarm87-prog.github.io/svenska/
+
 Created by Aleksandar Marković
 
-Cela aplikacija je u fajlu `index.html`.
+## What you can do
 
-## 1. Postavi fajlove
+- **One exercise a day:** read a short text, answer questions, learn a grammar rule, listen, and speak.
+- **Levels A1 to C2:** a course with grammar from A1 to B2, then reading and conversation in C1 and C2. An exam takes you to the next level.
+- **Tap a word** to see what it means. You practise the words you save later.
+- **Books:** short stories for A1 to B1 and free Swedish classics.
+- **Your language:** translations and grammar in Serbian, English, Spanish, Dutch, Greek, Hindi and Bengali. Buttons and menus are in English.
 
-1. Na github.com napravi novi repository i izaberi **Public**.
-2. Klikni **uploading an existing file**, izaberi `index.html`, `README.md` i `books-workflow.txt`, pa **Commit changes**.
-3. Fajl mora da se zove tačno `index.html`.
+The app has no ads and no account. It is not a language certificate.
 
-## 2. Skini sve knjige u repository
+## Put it on your phone
 
-1. **Add file → Create new file**. Za ime upiši `.github/workflows/books.yml`.
-2. Nalepi ceo sadržaj fajla `books-workflow.txt`, pa **Commit changes**.
-3. Otvori karticu **Actions**, pa **Download books**, pa **Run workflow**. Sačekaj oko 10–15 minuta. Tekstovi stižu u folder `books`.
+Open the link in Chrome on Android, tap the three dots, then **Add to home screen**, then **Install**. The microphone works in Chrome.
 
-Ovaj korak nije obavezan. Aplikacija prvo traži knjigu u folderu `books`, a zatim na internetu.
+## Your data
 
-## 3. Uključi link
+Your progress is saved only on your own device. You can save a copy under **Me → Settings and backup**. Words you translate are sent to a translation service (MyMemory or Google), and spoken answers are recognised by your browser's or phone's speech service.
 
-**Settings → Pages**, pod Branch izaberi **main** i klikni **Save**. Posle nekoliko minuta tu se pojavi link. Otvori ga u Chrome-u. Mikrofon radi samo preko tog linka, ne iz preuzetog fajla.
+## Sources
 
-Za novu verziju zameni `index.html`. Link i napredak ostaju isti. Kopiju svog napretka ne postavljaj ovde.
-
-## O knjigama
-
-Besplatne knjige su sa Project Gutenberg-a. Lake priče (A1–B1) su iz zbirke [Global Storybooks](https://github.com/global-asp/global-asp), licence CC BY 4.0 i CC BY-NC 4.0. Autori i prevodioci su navedeni ispod svake priče. Slike nisu preuzete, stranice su spojene i ispravljene su sitne greške. Novije knjige su samo linkovi ka stranici tog naslova.
+- Short stories: [Global Storybooks](https://github.com/global-asp/global-asp), CC BY 4.0 and CC BY-NC 4.0. Authors and translators are named under each story. They are shown without pictures, with pages joined and small corrections.
+- Classic books: Project Gutenberg.
+- Extra texts from level B1: Swedish Wikipedia, CC BY-SA.
+- Newer books are only links to the page of each title.
