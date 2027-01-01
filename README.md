@@ -36,4 +36,4 @@ All sources are free to use in a free, non-commercial app like this one, under t
 - **Extra texts from level B1:** [Swedish Wikipedia](https://sv.wikipedia.org/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Newer books and news** are only links to the publisher's or library's own page.
 
-Do you own the rights to something here and think it should not be included? Open an issue on this page and it will be removed.
+
